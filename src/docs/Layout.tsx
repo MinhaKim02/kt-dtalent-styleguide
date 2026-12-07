@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, Menu, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { KtSquare } from '@fe/components/ui/KtSquare'
+import { BrandLockup } from '@fe/components/brand/BrandLockup'
 import { cn } from '@fe/lib/cn'
 import { flatNav, nav } from '../nav'
 import { useReveal } from './motion'
@@ -131,8 +131,8 @@ function SideNav({ pathname }: { pathname: string }) {
           className={cn('absolute top-0 left-0 rounded-md bg-surface', mark.ready && 'transition-transform duration-(--motion-slow) ease-(--ease-standard)')}
           style={{ width: mark.w, height: mark.h, transform: `translate(${mark.x}px, ${mark.y}px)` }}
         >
-          {/* 세로선(항목 왼쪽 8px 바깥) 한가운데에 놓는다 */}
-          <KtSquare className="absolute top-1/2 -left-[13px] -translate-y-1/2" />
+          {/* 세로선(항목 왼쪽 8px 바깥) 위에 현재 항목 표시 */}
+          <span className="absolute top-1/2 -left-[11px] h-4 w-0.5 -translate-y-1/2 rounded-full bg-ink" />
         </span>
       )}
       {nav.map((g) => (
@@ -164,10 +164,7 @@ function SideNav({ pathname }: { pathname: string }) {
 function Brand() {
   return (
     <Link to="/" className="flex flex-col gap-0.5 text-ink no-underline">
-      <span className="inline-flex items-center gap-2 text-label font-extrabold tracking-tight">
-        KT디지털인재장학생
-        <KtSquare />
-      </span>
+      <BrandLockup size="md" />
       <span className="text-caption text-ink-3">스타일가이드</span>
     </Link>
   )
