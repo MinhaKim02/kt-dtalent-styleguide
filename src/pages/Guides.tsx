@@ -1,9 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { usedIn } from 'virtual:used-icons'
-import { BrandFlow } from '@fe/components/brand/BrandFlow'
+import { BrandWash } from '@fe/components/brand/BrandWash'
 import { buttonClass } from '@fe/components/ui/buttonClass'
-import { KtSquare } from '@fe/components/ui/KtSquare'
 import { Code, DocPage, RuleTable, Rules, Section, Text } from '../docs/Doc'
 import { useCountUp } from '../docs/motion'
 import { tokens } from '../docs/tokens'
@@ -37,12 +36,11 @@ function Stat({ value, label }: { value: number; label: string }) {
 export function HomePage() {
   return (
     <article className="flex flex-col gap-20 md:gap-24">
-      {/* 첫 화면: 서비스 로그인 화면과 같은 브랜드 플로우가 흐른다 */}
+      {/* 첫 화면: 서비스 로그인 화면과 같은 민트 바탕과 회로선 */}
       <header className="hero relative isolate -mx-5 overflow-hidden md:-mx-0 md:rounded-xl">
-        <BrandFlow />
+        <BrandWash full />
         <div className="relative flex min-h-[26rem] flex-col justify-end gap-6 px-6 pt-24 pb-10 md:min-h-[32rem] md:px-12 md:pb-12">
           <p className="hero-line flex items-center gap-2 text-caption font-semibold text-ink-2" style={{ animationDelay: '0.2s' }}>
-            <KtSquare />
             KT그룹희망나눔재단
           </p>
           <h1 className="m-0 text-display-sm md:text-display">

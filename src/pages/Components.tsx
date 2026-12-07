@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Ban, ChevronRight, Clock, Download, FileWarning, Inbox, Lock, Plus, Save, Search, Send } from 'lucide-react'
+import { BrandLockup } from '@fe/components/brand/BrandLockup'
+import { Dinjae } from '@fe/components/brand/Dinjae'
 import { ApiError } from '@fe/api/client'
 import { Banner } from '@fe/components/ui/Banner'
 import { Button } from '@fe/components/ui/Button'
 import { ConfirmDialog } from '@fe/components/ui/ConfirmDialog'
 import { FilterChips } from '@fe/components/ui/FilterChips'
 import { FormDialog } from '@fe/components/ui/FormDialog'
-import { KtSquare } from '@fe/components/ui/KtSquare'
-import { Logo } from '@fe/components/ui/Logo'
 import { MenuButton } from '@fe/components/ui/MenuButton'
 import { MetaList } from '@fe/components/ui/MetaList'
 import { PageSizeSelect } from '@fe/components/ui/PageSizeSelect'
@@ -773,17 +773,20 @@ export function RevisionNotePage() {
 
 export function NavigationPage() {
   return (
-    <DocPage group={G} title="페이지 제목과 메뉴" source={['components/ui/PageTitle.tsx', 'components/ui/Logo.tsx', 'components/ui/MetaList.tsx', 'app/layouts/ManagerLayout.tsx']} lead="화면 위쪽의 공통 요소입니다. 담당자 화면은 왼쪽 메뉴, 장학생 화면은 상단 바만 씁니다.">
-      <Section title="로고와 KT 스퀘어">
+    <DocPage group={G} title="페이지 제목과 메뉴" source={['components/ui/PageTitle.tsx', 'components/brand/BrandLockup.tsx', 'components/brand/Dinjae.tsx', 'components/ui/MetaList.tsx', 'app/layouts/ManagerLayout.tsx']} lead="화면 위쪽의 공통 요소입니다. 담당자와 장학생 모두 검정 상단 바 가운데에 메뉴를 둡니다.">
+      <Section title="로고와 디인재 캐릭터">
         <Preview surface>
-          <div className="flex flex-wrap items-center gap-10">
-            <Logo />
-            <Specimen label="KT 스퀘어 8px">
-              <KtSquare className="size-6" />
+          <div className="flex flex-wrap items-end gap-10">
+            <BrandLockup />
+            <Specimen label="고개 내밀기">
+              <Dinjae pose="peek" className="w-dinjae-peek" />
+            </Specimen>
+            <Specimen label="정면">
+              <Dinjae pose="front" className="w-dinjae-front" />
             </Specimen>
           </div>
         </Preview>
-        <Rules items={['KT 스퀘어는 KT 로고의 정사각형에서 가져온 8px 빨간 정사각형입니다.', '로고 옆과 펼친 메뉴의 현재 항목 앞에만 둡니다. 페이지 제목 앞에는 두지 않습니다.']} />
+        <Rules items={['kt 로고는 재단 원본 그림을 쓰고, 서비스 이름은 KT 서체 Medium으로 한 줄에 둡니다.', '디인재 캐릭터는 재단 원본 그림에 움직임만 더합니다. 다시 그리지 않습니다.', '캐릭터는 로그인처럼 로그인 전 화면에만 둡니다.']} />
       </Section>
       <Section title="페이지 제목">
         <Preview surface>
