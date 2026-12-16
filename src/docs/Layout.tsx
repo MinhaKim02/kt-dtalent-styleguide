@@ -112,7 +112,7 @@ export function Layout() {
 }
 
 // 왼쪽 메뉴. 묶음 이름은 진한 굵은 글자, 항목은 왼쪽 세로선 안쪽으로 한 단계 들여서 묶음과 항목을 나눈다.
-// 고른 표시(흰 바탕) 하나가 위아래로 미끄러져 옮겨 가고, KT 스퀘어는 세로선 위에 놓인다(서비스 담당자 메뉴와 같은 움직임)
+// 고른 표시(흰 바탕) 하나가 위아래로 미끄러져 옮겨 가고, 현재 항목 앞에는 세로 막대가 놓인다
 function SideNav({ pathname }: { pathname: string }) {
   const ref = useRef<HTMLElement>(null)
   const [mark, setMark] = useState<{ x: number; y: number; w: number; h: number; ready: boolean } | null>(null)

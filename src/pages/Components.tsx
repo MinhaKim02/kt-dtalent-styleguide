@@ -279,7 +279,7 @@ export function FieldPage() {
           <LabeledField label="학기 평점" required hint="예: 3.85">
             {(p) => <input {...p} inputMode="decimal" defaultValue="3.75" className={cn(fieldControl, 'max-w-40 tabular-nums', fieldBorder(false))} />}
           </LabeledField>
-          <LabeledField label="학기 평점" required error={tooBig ? '만점 기준(4.5)보다 커요. 평점이나 만점 기준을 확인하세요.' : undefined} hint="값을 4.5 이하로 바꿔 보세요">
+          <LabeledField label="학기 평점" required error={tooBig ? '만점 기준(4.5)보다 커요. 평점이나 만점 기준을 확인해 주세요.' : undefined} hint="값을 4.5 이하로 바꿔 보세요">
             {(p) => <input {...p} value={gpa} onChange={(e) => setGpa(e.target.value)} inputMode="decimal" className={cn(fieldControl, 'max-w-40 tabular-nums', fieldBorder(tooBig))} />}
           </LabeledField>
           <LabeledField label="기수" required>
@@ -305,7 +305,7 @@ export function FieldPage() {
           head={['부분', '규칙']}
           rows={[
             ['라벨', '입력칸 위. 필수 항목은 라벨 뒤에 빨간 별표(*), 화면 낭독기에는 "(필수)"'],
-            ['입력칸', '높이 44px, 테두리 line-input(#949494), 올리면 line-control로 진해짐. 포커스 선은 테두리 자리에'],
+            ['입력칸', '높이 44px, 테두리 line-input, 올리면 line-input-hover로 진해짐. 입력 중에는 검정 2px 선과 shadow-1. 포커스 선은 테두리 자리에'],
             ['도움말', '칸 아래 caption. 자주 틀리는 점을 미리 막는 문구. 예시는 칸 안이 아니라 여기에 씀'],
             ['오류', '테두리 danger-line, 칸 아래 빨간 글자. 무엇이 틀렸는지와 고치는 법'],
             ['읽기 전용', 'surface-sunken 바탕, 테두리 없음'],
@@ -643,7 +643,7 @@ export function BannerPage() {
             12월 5일 (금) 23:59까지 제출할 수 있어요.
           </Banner>
           <Banner tone="warning" title="보완 요청을 받았어요">
-            고칠 항목만 다시 입력하고 제출하세요.
+            고칠 항목만 다시 입력하고 제출해 주세요.
           </Banner>
           <Banner
             tone="danger"
@@ -760,7 +760,7 @@ export function RevisionNotePage() {
           items={[
             '이름표 "담당자 보완 요청", 사유 본문, 필요하면 안내 한 줄 순서입니다.',
             '카드 안에 바탕색 상자를 넣지 않습니다. 할 일 카드에서는 구분선 아래, 제출 화면에서는 제목 아래에 둡니다.',
-            '주황은 상태 배지와 마감 표시에만 쓰고 사유 글자에는 쓰지 않습니다.',
+            '주황은 이름표 글자와 연필 아이콘에만 쓰고 사유 글자에는 쓰지 않습니다. 따로 놓일 때는 흰 카드(선 1px)로 감쌉니다.',
             '제출 화면에서 고칠 칸은 라벨 옆에 "고칠 항목"을 붙이고, 나머지 칸은 읽기 전용(자물쇠)입니다.',
           ]}
         />
@@ -773,7 +773,7 @@ export function RevisionNotePage() {
 
 export function NavigationPage() {
   return (
-    <DocPage group={G} title="페이지 제목과 메뉴" source={['components/ui/PageTitle.tsx', 'components/brand/BrandLockup.tsx', 'components/brand/Dinjae.tsx', 'components/ui/MetaList.tsx', 'app/layouts/ManagerLayout.tsx']} lead="화면 위쪽의 공통 요소입니다. 담당자와 장학생 모두 검정 상단 바 가운데에 메뉴를 둡니다.">
+    <DocPage group={G} title="페이지 제목과 메뉴" source={['components/ui/PageTitle.tsx', 'components/brand/BrandLockup.tsx', 'components/brand/Dinjae.tsx', 'components/ui/MetaList.tsx', 'app/layouts/ManagerLayout.tsx']} lead="화면 위쪽의 공통 요소입니다. 담당자와 장학생 모두 검정 상단 바를 쓰고, 담당자는 상단 바 가운데에 메뉴를 둡니다.">
       <Section title="로고와 디인재 캐릭터">
         <Preview surface>
           <div className="flex flex-wrap items-end gap-10">
@@ -819,20 +819,18 @@ export function NavigationPage() {
         </Preview>
         <Text>짧은 정보 여러 개는 가운뎃점 같은 기호 없이 간격으로 나눕니다(MetaList).</Text>
       </Section>
-      <Section title="담당자 왼쪽 메뉴">
+      <Section title="상단 바">
         <RuleTable
           head={['부분', '규칙']}
           rows={[
-            ['폭', '232px. 접으면 72px(아이콘만)'],
-            ['항목', '높이 40px, 아이콘 20px과 글자 14px'],
-            ['현재 항목', '앞에 KT 스퀘어, 연한 바탕, 굵은 글자. 고른 표시는 위아래로 미끄러져 옮겨감'],
-            ['메뉴', '대시보드, 요청 관리, 장학생'],
-            ['좁은 화면', '1024px보다 좁으면 상단 바의 메뉴 버튼으로 엶'],
+            ['모양', '검정(header) 바탕, 높이 40px(header-h), 글자는 KT 서체 Light 13px. 스크롤해도 위에 붙어 있음'],
+            ['왼쪽', 'kt 로고(재단 원본 그림), 가는 세로선, 서비스 이름'],
+            ['가운데', '담당자 메뉴: 홈, 요청 관리, 장학생. 고른 항목 뒤의 둥근 옅은 바탕이 옮겨 가며 미끄러짐. 장학생은 메뉴 없음'],
+            ['오른쪽', '사용자 이름과 로그아웃. 장학생은 이름을 누르면 마이페이지로 감'],
+            ['좁은 화면', '768px보다 좁으면 담당자 메뉴는 왼쪽 메뉴 버튼으로 엶(폭 sidebar-w)'],
+            ['여백', '휴대폰 좌우 20px, 768px 이상은 32px'],
           ]}
         />
-      </Section>
-      <Section title="상단 바">
-        <Rules items={['높이 56px. 왼쪽 로고, 오른쪽 사용자 이름과 로그아웃.', '장학생은 이름을 누르면 마이페이지로 갑니다.', '휴대폰 좌우 여백은 20px입니다.']} />
       </Section>
     </DocPage>
   )
