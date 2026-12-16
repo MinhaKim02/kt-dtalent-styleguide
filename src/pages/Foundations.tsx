@@ -17,7 +17,7 @@ const colorGroups: { title: string; note?: string; match: (n: string) => boolean
   { title: '면', match: (n) => ['canvas', 'surface', 'surface-hover', 'surface-sunken'].includes(n) },
   { title: '조작', match: (n) => n.startsWith('control-') || n.startsWith('action') || n === 'on-action' || n === 'focus' },
   { title: '선', match: (n) => n.startsWith('line') },
-  { title: '브랜드', match: (n) => n.startsWith('kt-red') },
+  { title: '브랜드', note: '디인재 캐릭터에서 가져온 새싹 초록과 민트, 캐릭터의 검은 선과 같은 상단 바 검정입니다. KT 레드는 로고 그림 안에만 있습니다.', match: (n) => n.startsWith('kt-red') || ['sprout', 'sprout-text', 'mint', 'mint-line', 'header'].includes(n) },
   { title: '덮개', match: (n) => n === 'scrim' },
 ]
 
@@ -32,7 +32,7 @@ function Swatch({ t }: { t: Token }) {
   const copy = () => {
     void navigator.clipboard?.writeText(value).then(
       () => toast(`${t.name} ${value} 복사했어요`),
-      () => toast('복사하지 못했어요. 값을 직접 골라 복사하세요.'),
+      () => toast('복사하지 못했어요. 값을 직접 골라 복사해 주세요.'),
     )
   }
   return (
@@ -40,7 +40,7 @@ function Swatch({ t }: { t: Token }) {
       type="button"
       onClick={copy}
       aria-label={`${t.name} ${value} 복사`}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-lg bg-surface text-left ring-1 ring-line-subtle transition-[box-shadow,translate] duration-(--motion-moderate) ease-(--ease-standard) hover:-translate-y-0.5 hover:shadow-pop focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-lg bg-surface text-left ring-1 ring-line-subtle transition-[box-shadow,translate] duration-(--motion-moderate) ease-(--ease-standard) hover:-translate-y-0.5 hover:shadow-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <div className="relative h-16 w-full" style={{ background: value }}>
         <span className="absolute right-2 bottom-2 rounded-sm bg-surface/90 px-1.5 text-overline text-ink-2 opacity-0 transition-opacity group-hover:opacity-100">복사</span>
@@ -70,7 +70,7 @@ export function ColorPage() {
   const all = tokens.color.tokens
   const get = (n: string) => all.find((c) => c.name === n)
   return (
-    <DocPage group={G} title="색" lead="흑백이 일을 하고, KT 레드는 서명만 합니다. 글자, 버튼, 선은 회색 단계로만 만들고, 레드는 KT 스퀘어와 로고, 첫 화면 그래픽에만 씁니다. 견본을 누르면 값이 복사돼요.">
+    <DocPage group={G} title="색" lead="흑백이 일을 하고, 초록과 레드는 브랜드 표시에만 씁니다. 글자, 버튼, 선은 회색 단계로만 만들고, 새싹 초록은 디인재 캐릭터와 첫 화면 배경에, KT 레드는 로고 안에만 둡니다. 견본을 누르면 값이 복사돼요.">
       <Section title="원칙">
         <Rules
           items={[
@@ -128,10 +128,15 @@ export function ColorPage() {
         </div>
       </Section>
 
-      <Section title="KT 레드">
+      <Section title="브랜드 색을 쓰는 곳">
         <UseWhen
-          yes={['KT 스퀘어: 로고 옆, 펼친 메뉴의 현재 항목 앞', '로고', '첫 화면(로그인) 그래픽', <>필수 표시 별표(*): 작은 글자용 <Code>kt-red-text</Code></>]}
-          no={['버튼, 배지, 카드 바탕', '페이지 제목 앞', '본문 글자', <>오류와 경고: <Code>danger-*</Code>를 씁니다</>]}
+          yes={[
+            'KT 로고: 재단이 준 원본 그림 그대로(레드는 그림 안에 있습니다)',
+            <>디인재 캐릭터와 첫 화면 배경: <Code>sprout</Code>, <Code>mint</Code>, <Code>mint-line</Code></>,
+            <>초록 글자가 꼭 필요할 때(강조 숫자): 흰 바탕에서 5.5:1인 <Code>sprout-text</Code></>,
+            <>필수 표시 별표(*): <Code>kt-red-text</Code></>,
+          ]}
+          no={['버튼, 배지, 카드 바탕', '페이지 제목 앞', <>글자에 <Code>sprout</Code> 쓰기(흰 바탕에서 2.9:1이라 읽기 어렵습니다)</>, <>오류와 경고: <Code>danger-*</Code>를 씁니다</>]}
         />
       </Section>
     </DocPage>
@@ -142,7 +147,19 @@ export function ColorPage() {
 
 export function TypographyPage() {
   return (
-    <DocPage group={G} title="글자" lead="Pretendard 한 가지만 씁니다. 글자는 작게, 여백은 넓게 두고 위계는 크기보다 굵기와 색으로 만듭니다.">
+    <DocPage group={G} title="글자" lead="본문은 Pretendard, 제목과 큰 숫자는 Wanted Sans, 상단 바와 로그인 제목만 KT 서체를 씁니다. 글자는 작게, 여백은 넓게 두고 위계는 크기보다 굵기와 색으로 만듭니다.">
+      <Section title="서체">
+        <RuleTable
+          head={['서체', '토큰', '쓰는 곳']}
+          rows={[
+            ['Pretendard', <Code key="a">sans</Code>, '본문, 라벨, 버튼, 표, 입력칸'],
+            ['Wanted Sans', <Code key="b">display</Code>, '페이지 제목, 큰 숫자(굵기 600)'],
+            ['KT 서체', <Code key="c">brand</Code>, '상단 바 글자(Light), 로그인 제목(Medium)'],
+          ]}
+        />
+        <Text>KT 서체 파일은 재단 자료라 공개 레포에 없습니다. 이 사이트에는 파일이 없어서 같은 굵기의 Pretendard로 보입니다. 실제 서비스에서는 배포 서버의 파일을 씁니다.</Text>
+      </Section>
+
       <Section title="글자 스타일">
         <Text>
           화면 코드에서는 <Code>text-이름</Code> 하나로 크기, 줄 간격, 굵기, 자간을 함께 씁니다.
@@ -271,9 +288,23 @@ export function LayoutPage() {
       <Section title="폭">
         <RuleTable
           head={['토큰', '값', '쓰는 곳']}
-          rows={['page-wide', 'page-form', 'page-narrow', 'page-brand', 'dialog-w', 'login-card-w', 'toast-max-w', 'sidebar-w', 'sidebar-rail'].map((n) => [<Code key={n}>{n}</Code>, size(n).value, usage(size(n))])}
+          rows={['page-wide', 'page-list', 'page-form', 'page-narrow', 'page-brand', 'auth-card-w', 'detail-side-w', 'dialog-w', 'toast-max-w', 'sidebar-w'].map((n) => [<Code key={n}>{n}</Code>, size(n).value, usage(size(n))])}
         />
-        <Rules items={['목록 화면은 page-wide까지 채우고, 폼과 상세는 page-form 폭을 본문 가운데에 둡니다.', '화면이 넓어도 읽는 글 한 줄이 720px를 넘지 않게 합니다.']} />
+        <RuleTable
+          head={['화면 종류', '폭', '예']}
+          rows={[
+            ['표가 있는 목록', <Code key="w">page-wide</Code>, '장학생 명단, 요청 관리, 제출 현황'],
+            ['상세와 카드 목록', <Code key="l">page-list</Code>, '담당자의 장학생 상세(두 칸), 장학생의 내 할 일'],
+            ['입력만 하는 폼', <Code key="f">page-form</Code>, '제출 화면, 마이페이지, 요청 만들기, 장학생 등록'],
+          ]}
+        />
+        <Rules
+          items={[
+            '폼과 상세는 본문 가운데에 둡니다.',
+            '상세 화면은 왼쪽에 기본 정보나 수정 폼, 오른쪽(detail-side-w)에 상태와 로그인처럼 짧은 정보를 둡니다. 1024px보다 좁으면 한 칸으로 쌓습니다.',
+            '폼의 입력칸은 폼 폭을 가득 채우고 한 줄에 한 칸입니다.',
+          ]}
+        />
       </Section>
 
       <Section title="화면 크기">
@@ -281,8 +312,8 @@ export function LayoutPage() {
           head={['구간', '폭', '바뀌는 것']}
           rows={[
             ['휴대폰', '767px 이하', '한 칸으로 쌓음. 좌우 여백 20px. 표는 두 줄 행으로'],
-            ['태블릿', '768px 이상', '표 머리 행이 보임. 입력칸 글자는 마우스 기기에서만 14px'],
-            ['PC', '1024px 이상', '담당자 왼쪽 메뉴가 펼쳐짐(그보다 좁으면 위 줄의 메뉴 버튼)'],
+            ['태블릿', '768px 이상', '표 머리 행이 보임. 담당자 메뉴가 상단 바 가운데에 나옴(그보다 좁으면 상단 바의 메뉴 버튼으로 왼쪽에서 엶). 입력칸 글자는 마우스 기기에서만 14px'],
+            ['PC', '1024px 이상', '상세 화면이 두 칸이 됨. 로그인 화면은 제목 칸과 카드가 나란히 놓임'],
             ['넓은 PC', '1280px 이상', '표에 기수와 학교 열이 따로 생김(좁으면 이름 아래)'],
           ]}
         />
@@ -299,7 +330,7 @@ export function LayoutPage() {
 
 export function SurfacePage() {
   return (
-    <DocPage group={G} title="모서리와 면" lead="업무 화면은 평평합니다. 카드는 테두리와 그림자 없이 흰 면과 회색 바탕의 차이로만 나누고, 잠깐 떠 있는 것만 그림자를 씁니다.">
+    <DocPage group={G} title="모서리와 면" lead="업무 화면은 평평합니다. 카드는 옅은 선(line)과 흰 면으로 나누고, 그림자는 입력 중인 칸과 잠깐 떠 있는 것에만 씁니다.">
       <Section title="모서리">
         <Preview>
           <div className="flex flex-wrap gap-6">
@@ -332,14 +363,14 @@ export function SurfacePage() {
           head={['단계', '무엇', '표현', '쌓임 순서']}
           rows={[
             ['바닥', '페이지', 'canvas 바탕', '0'],
-            ['카드', '카드, 표', 'surface. 테두리와 그림자 없음', '0'],
-            ['고정', '상단 바', '스크롤할 때만 아래 선 1px', <Code key="z1">z-sticky</Code>],
-            ['펼침', '메뉴, 선택 목록', 'shadow-pop', <Code key="z2">z-popover</Code>],
-            ['대화상자', '확인 창, 입력 창', 'shadow-dialog + 뒤 배경 scrim', <Code key="z3">z-dialog</Code>],
-            ['알림', '토스트', 'shadow-pop', <Code key="z4">z-toast</Code>],
+            ['카드', '카드, 표', 'surface 흰 면 + line 선 1px. 그림자 없음', '0'],
+            ['고정', '상단 바', 'header 검정, 높이 40px', <Code key="z1">z-sticky</Code>],
+            ['펼침', '메뉴, 선택 목록', 'shadow-2', <Code key="z2">z-popover</Code>],
+            ['대화상자', '확인 창, 입력 창', 'shadow-3 + 뒤 배경 scrim', <Code key="z3">z-dialog</Code>],
+            ['알림', '토스트', 'shadow-2', <Code key="z4">z-toast</Code>],
           ]}
         />
-        <Rules items={['카드 안에 바탕색 상자를 또 넣지 않습니다. 카드 안에서 묶음을 나눌 때는 연한 구분선과 여백만 씁니다.', '왼쪽 굵은 테두리 카드와 이모지는 쓰지 않습니다.', '로그인 카드만 예외로 radius-xl과 shadow-brand를 씁니다.']} />
+        <Rules items={['카드 안에 바탕색 상자를 또 넣지 않습니다. 카드 안에서 묶음을 나눌 때는 연한 구분선과 여백만 씁니다.', '왼쪽 굵은 테두리 카드와 이모지는 쓰지 않습니다.', '로그인 전 화면의 카드만 예외로 radius-xl과 shadow-float를 씁니다.']} />
       </Section>
     </DocPage>
   )
@@ -357,7 +388,7 @@ export function InteractionPage() {
             ['hover', '바탕이 한 단계 진해집니다. 흰 바탕은 surface-hover, 보조 버튼은 control-tonal-hover, 주요 버튼은 action-hover'],
             ['누름', '한 단계 더 진해지고, 버튼은 누르는 동안 97%로 작아집니다'],
             ['포커스', '키보드로 옮겼을 때만 검정 2px 테두리. 버튼은 바깥에 2px 띄우고, 입력칸은 테두리 자리에 겹칩니다'],
-            ['선택', '메뉴는 앞에 KT 스퀘어와 굵은 글자, 필터 칩은 검정 바탕에 흰 글자'],
+            ['선택', '상단 바 메뉴는 둥근 옅은 바탕이 고른 항목으로 미끄러져 옮겨 가고, 필터 칩은 검정 바탕에 흰 글자'],
             ['비활성', '회색 바탕(gray-150)과 회색 글자(ink-disabled). 흐리게(opacity) 만들지 않습니다'],
             ['오류', '입력칸 테두리 danger-line과 칸 아래 오류 문구'],
             ['처리 중', '버튼을 비활성으로 바꾸고 글자를 "제출하는 중"처럼 바꿉니다'],
