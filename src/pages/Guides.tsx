@@ -113,7 +113,7 @@ export function HomePage() {
         <Text>스타일가이드의 색, 글자, 컴포넌트가 서비스에서 이렇게 쓰입니다. 화면은 목업 데이터로 찍었습니다. 누르면 크게 열립니다.</Text>
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <p className="m-0 text-label text-ink-3">장학생, 주로 휴대폰</p>
+            <h3 className="m-0 text-label text-ink-3">장학생, 주로 휴대폰</h3>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-[repeat(2,minmax(0,12rem))_minmax(0,1fr)] md:items-start">
               <Screen src="m_tasks.webp" alt="장학생 내 할 일 화면(휴대폰)" caption="내 할 일" phone />
               <Screen src="m_submit.webp" alt="장학생 제출 화면(휴대폰)" caption="제출" phone />
@@ -121,7 +121,7 @@ export function HomePage() {
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <p className="m-0 text-label text-ink-3">재단 담당자, 주로 PC</p>
+            <h3 className="m-0 text-label text-ink-3">재단 담당자, 주로 PC</h3>
             <div className="grid gap-4 md:grid-cols-2">
               <Screen src="mhome.webp" alt="담당자 홈 화면" caption="홈. 검토를 기다리는 서류와 처리할 요청" />
               <Screen src="msubs.webp" alt="제출 현황 목록 화면" caption="제출 현황 목록" />
@@ -130,7 +130,7 @@ export function HomePage() {
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <p className="m-0 text-label text-ink-3">공통</p>
+            <h3 className="m-0 text-label text-ink-3">공통</h3>
             <div className="grid gap-4 md:grid-cols-2">
               <Screen src="login.webp" alt="로그인 화면" caption="로그인" />
             </div>
@@ -171,7 +171,7 @@ export function HomePage() {
         <div className="grid gap-4 md:grid-cols-2">
           {nav.slice(1).map((g) => (
             <Link key={g.label} to={g.items[0].path} className="group flex flex-col gap-3 rounded-lg p-6 text-ink no-underline ring-1 ring-line-subtle transition-shadow hover:ring-line">
-              <span aria-hidden className="mb-2 flex h-20 items-center gap-3 rounded-md bg-canvas px-5">
+              <span aria-hidden className="mb-2 flex h-20 items-center gap-3 overflow-hidden rounded-md bg-canvas px-5">
                 {groupVisual[g.label]}
               </span>
               <span className="flex items-center justify-between text-label">
@@ -259,11 +259,16 @@ export function FeedbackPatternPage() {
           <Tile title="보완 요청 메모" meta="다시 제출할 때까지">
             <RevisionNote reason="평점이 보이지 않습니다. 원본 PDF로 다시 올려 주세요." />
           </Tile>
-          <Tile title="토스트" meta="4초 뒤 사라짐">
+          <Tile
+            title="토스트"
+            meta="4초 뒤 사라짐"
+            action={
+              <Button size="compact" className="w-fit" onClick={() => toast('보완 요청을 보냈어요')}>
+                실제로 띄워 보기
+              </Button>
+            }
+          >
             <ToastLook>보완 요청을 보냈어요</ToastLook>
-            <Button size="compact" className="w-fit" onClick={() => toast('보완 요청을 보냈어요')}>
-              실제로 띄워 보기
-            </Button>
           </Tile>
           <Tile title="확인 대화상자" meta="되돌릴 수 없는 행동 전" className="md:col-span-2 xl:col-span-1">
             <DialogLook title="요청 공개하기" body="공개한 뒤에는 입력 항목을 바꿀 수 없어요." action="공개하기" />
@@ -275,11 +280,11 @@ export function FeedbackPatternPage() {
         <ol className="m-0 flex list-none flex-col p-0">
           {[
             ['되돌릴 수 없는 행동을 하려고 하나요?', '확인 대화상자'],
-            ['끝난 일의 결과를 알리나요?', '토스트'],
             ['입력칸 하나의 문제인가요?', '칸 아래 문구'],
             ['로그인이나 대화상자처럼 작은 폼의 실패인가요?', '폼 오류'],
             ['담당자가 남긴 사유인가요?', '보완 요청 메모'],
             ['화면 전체에 해당하고 읽은 뒤 행동해야 하나요?', '배너'],
+            ['성공했는데 화면에 결과가 따로 보이지 않나요?', '토스트'],
           ].map(([q, a]) => (
             <li key={q} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-line-subtle py-4">
               <span className="text-body text-ink-2">{q}</span>

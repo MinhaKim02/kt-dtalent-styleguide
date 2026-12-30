@@ -12,6 +12,7 @@ export function Screen({ src, alt, caption, phone, className }: { src: string; a
     <figure className={cn('m-0 flex flex-col gap-2', className)}>
       <a href={`${base}screens/${src}`} target="_blank" rel="noreferrer" className={cn('block overflow-hidden bg-surface ring-1 ring-line-subtle transition-shadow hover:ring-line', phone ? 'rounded-xl' : 'rounded-lg')}>
         <img src={`${base}screens/${src}`} alt={alt} loading="lazy" className="block h-auto w-full" />
+        <span className="sr-only">새 탭에서 크게 보기</span>
       </a>
       {caption && <figcaption className="text-caption text-ink-3">{caption}</figcaption>}
     </figure>
@@ -67,7 +68,7 @@ function Example({ good, children }: { good?: boolean; children: ReactNode }) {
         <Icon size={16} strokeWidth={2.5} aria-hidden />
         {good ? '이렇게' : '이렇게 쓰지 않음'}
       </span>
-      <div className="flex min-h-10 flex-wrap items-center gap-2 text-body text-ink">{children}</div>
+      <div inert className="flex min-h-10 flex-wrap items-center gap-2 text-body text-ink">{children}</div>
     </div>
   )
 }
@@ -80,7 +81,7 @@ export function Steps({ items, className }: { items: { title: string; text: Reac
         <li key={it.title} className="flex flex-col gap-3 border-t-2 border-ink pt-4">
           <span className="text-label-sm text-ink-3 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
           <span className="text-title-2">{it.title}</span>
-          {it.visual && <div className="flex min-h-12 items-center">{it.visual}</div>}
+          {it.visual && <div inert className="flex min-h-12 items-center">{it.visual}</div>}
           <span className="text-body text-ink-2">{it.text}</span>
         </li>
       ))}
@@ -89,14 +90,16 @@ export function Steps({ items, className }: { items: { title: string; text: Reac
 }
 
 // 예시 칸 하나에 이름표를 붙인다. 알림 고르기처럼 여러 예시를 나란히 둘 때
-export function Tile({ title, meta, children, className }: { title: string; meta?: ReactNode; children: ReactNode; className?: string }) {
+// 예시는 inert라 눌리거나 스크린리더가 실제 알림으로 읽지 않는다. 직접 해 보는 버튼은 action에
+export function Tile({ title, meta, children, action, className }: { title: string; meta?: ReactNode; children: ReactNode; action?: ReactNode; className?: string }) {
   return (
     <div className={cn('flex flex-col gap-4 rounded-lg bg-canvas p-5', className)}>
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-label">{title}</span>
         {meta && <span className="text-caption text-ink-3">{meta}</span>}
       </div>
-      <div className="flex flex-1 flex-col justify-center gap-3 rounded-md bg-surface p-4 ring-1 ring-line-subtle">{children}</div>
+      <div inert className="flex flex-1 flex-col justify-center gap-3 rounded-md bg-surface p-4 ring-1 ring-line-subtle">{children}</div>
+      {action}
     </div>
   )
 }

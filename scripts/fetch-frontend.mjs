@@ -27,5 +27,6 @@ console.log(`프론트 main ${sha} (${date})`)
 // 파비콘은 서비스와 같은 그림을 쓴다. 프론트가 바꾸면 다음 빌드에 따라 바뀐다
 for (const f of ['favicon.png', 'apple-touch-icon.png']) {
   const from = resolve(target, 'public', f)
-  if (existsSync(from)) copyFileSync(from, resolve('public', f))
+  if (!existsSync(from)) throw new Error(`프론트에 public/${f}가 없어요. 파비콘 경로를 확인해 주세요.`)
+  copyFileSync(from, resolve('public', f))
 }

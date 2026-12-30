@@ -197,7 +197,7 @@ export function TypographyPage() {
 
 /* ───────── 간격과 레이아웃 ───────── */
 
-const size = (n: string) => tokens.size.tokens.find((t) => t.name === n)!
+const size = (n: string) => tokens.size.tokens.find((t) => t.name === n) ?? { name: n, value: '0', usage: '' }
 
 // 간격 그림. 실제 간격만큼 띄우고 그 자리에 이름을 붙인다
 function Gap({ px, label }: { px: '8' | '16' | '24'; label: string }) {
@@ -205,7 +205,7 @@ function Gap({ px, label }: { px: '8' | '16' | '24'; label: string }) {
   return (
     <span className={cn('relative flex items-center', h)}>
       <span aria-hidden className="absolute inset-x-0 inset-y-0 bg-warning-bg" />
-      <span className="absolute left-full ml-4 text-caption whitespace-nowrap text-warning-text tabular-nums max-md:hidden">
+      <span className="absolute left-full ml-4 text-caption whitespace-nowrap text-warning-text tabular-nums max-xl:hidden">
         {px}px {label}
       </span>
     </span>
@@ -244,7 +244,7 @@ export function LayoutPage() {
             <span className="h-control-h rounded-md ring-1 ring-line-input" />
           </div>
         </Preview>
-        <p className="m-0 text-caption text-ink-3 md:hidden">노란 띠: 카드 제목과 내용 16px, 라벨과 입력칸 8px, 입력 항목끼리 24px</p>
+        <p className="m-0 text-caption text-ink-3 xl:hidden">노란 띠: 카드 제목과 내용 16px, 라벨과 입력칸 8px, 입력 항목끼리 24px</p>
         <RuleTable
           head={['관계', '간격', '예']}
           rows={[
@@ -304,14 +304,16 @@ export function LayoutPage() {
               ['page-list', '상세(두 칸), 카드 목록'],
               ['page-form', '입력만 하는 폼'],
               ['auth-card-w', '로그인 카드'],
-            ].map(([n, what]) => (
+            ]
+              .filter(([n]) => tokens.size.tokens.some((t) => t.name === n))
+              .map(([n, what]) => (
               <div key={n} className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <Code>{n}</Code>
                   <span className="text-caption text-ink-3 tabular-nums">{size(n).value}</span>
                   <span className="text-caption text-ink-2">{what}</span>
                 </div>
-                <span className="h-6 rounded-xs bg-ink" style={{ width: `calc(${parseInt(size(n).value)} / 1200 * 100%)` }} />
+                <span className="h-6 rounded-xs bg-ink" style={{ width: `calc(${parseInt(size(n).value)} / ${parseInt(size('page-wide')?.value ?? '1200')} * 100%)` }} />
               </div>
             ))}
           </div>
