@@ -50,6 +50,8 @@ export default defineConfig({
   base: '/kt-dtalent-styleguide/',
   plugins: [react(), tailwindcss(), usedIcons()],
   resolve: {
+    // 프론트 폴더에 node_modules가 있어도 React를 하나만 쓰게 한다(FRONTEND_DIR로 내 프론트 폴더를 쓸 때)
+    dedupe: ['react', 'react-dom', 'react-router', '@tanstack/react-query'],
     alias: {
       '@fe': resolve('.frontend/src'),
       '@fe-design': resolve('.frontend/design'),

@@ -1,3 +1,6 @@
 node_modules
 dist
 .frontend
+# 빌드 때 프론트에서 복사
+public/favicon.png
+public/apple-touch-icon.png

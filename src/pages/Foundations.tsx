@@ -199,6 +199,19 @@ export function TypographyPage() {
 
 const size = (n: string) => tokens.size.tokens.find((t) => t.name === n)!
 
+// 간격 그림. 실제 간격만큼 띄우고 그 자리에 이름을 붙인다
+function Gap({ px, label }: { px: '8' | '16' | '24'; label: string }) {
+  const h = { '8': 'h-2', '16': 'h-4', '24': 'h-6' }[px]
+  return (
+    <span className={cn('relative flex items-center', h)}>
+      <span aria-hidden className="absolute inset-x-0 inset-y-0 bg-warning-bg" />
+      <span className="absolute left-full ml-4 text-caption whitespace-nowrap text-warning-text tabular-nums max-md:hidden">
+        {px}px {label}
+      </span>
+    </span>
+  )
+}
+
 export function LayoutPage() {
   return (
     <DocPage group={G} title="간격과 레이아웃" lead="간격은 4의 배수만 씁니다. 숫자를 외우지 않아도 되게 '무엇과 무엇 사이'로 고릅니다. 관계가 멀수록 간격도 커집니다.">
@@ -218,6 +231,20 @@ export function LayoutPage() {
       </Section>
 
       <Section title="무엇과 무엇 사이">
+        <Preview>
+          <div className="flex max-w-md flex-col rounded-lg bg-surface p-8 ring-1 ring-line-subtle">
+            <span className="text-title-2">성적 정보</span>
+            <Gap px="16" label="카드 제목과 내용" />
+            <span className="text-label">학기 평점</span>
+            <Gap px="8" label="라벨과 입력칸" />
+            <span className="h-control-h rounded-md ring-1 ring-line-input" />
+            <Gap px="24" label="입력 항목끼리" />
+            <span className="text-label">취득 학점</span>
+            <Gap px="8" label="라벨과 입력칸" />
+            <span className="h-control-h rounded-md ring-1 ring-line-input" />
+          </div>
+        </Preview>
+        <p className="m-0 text-caption text-ink-3 md:hidden">노란 띠: 카드 제목과 내용 16px, 라벨과 입력칸 8px, 입력 항목끼리 24px</p>
         <RuleTable
           head={['관계', '간격', '예']}
           rows={[
@@ -269,11 +296,33 @@ export function LayoutPage() {
       </Section>
 
       <Section title="폭">
+        <Text>본문 폭은 화면에 무엇이 있는지로 고릅니다. 막대 길이는 실제 비율입니다.</Text>
+        <Preview>
+          <div className="flex flex-col gap-5">
+            {[
+              ['page-wide', '표가 있는 목록, 현황, 검토'],
+              ['page-list', '상세(두 칸), 카드 목록'],
+              ['page-form', '입력만 하는 폼'],
+              ['auth-card-w', '로그인 카드'],
+            ].map(([n, what]) => (
+              <div key={n} className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <Code>{n}</Code>
+                  <span className="text-caption text-ink-3 tabular-nums">{size(n).value}</span>
+                  <span className="text-caption text-ink-2">{what}</span>
+                </div>
+                <span className="h-6 rounded-xs bg-ink" style={{ width: `calc(${parseInt(size(n).value)} / 1200 * 100%)` }} />
+              </div>
+            ))}
+          </div>
+        </Preview>
         <RuleTable
           head={['토큰', '값', '쓰는 곳']}
-          rows={['page-wide', 'page-form', 'page-narrow', 'page-brand', 'dialog-w', 'login-card-w', 'toast-max-w', 'sidebar-w', 'sidebar-rail'].map((n) => [<Code key={n}>{n}</Code>, size(n).value, usage(size(n))])}
+          rows={['page-wide', 'page-list', 'detail-side-w', 'page-form', 'page-narrow', 'page-brand', 'auth-card-w', 'dialog-w', 'toast-max-w', 'sidebar-w']
+            .filter((n) => tokens.size.tokens.some((t) => t.name === n))
+            .map((n) => [<Code key={n}>{n}</Code>, size(n).value, usage(size(n))])}
         />
-        <Rules items={['목록 화면은 page-wide까지 채우고, 폼과 상세는 page-form 폭을 본문 가운데에 둡니다.', '화면이 넓어도 읽는 글 한 줄이 720px를 넘지 않게 합니다.']} />
+        <Rules items={['화면이 넓어도 읽는 글 한 줄이 720px를 넘지 않게 합니다.']} />
       </Section>
 
       <Section title="화면 크기">
@@ -282,7 +331,7 @@ export function LayoutPage() {
           rows={[
             ['휴대폰', '767px 이하', '한 칸으로 쌓음. 좌우 여백 20px. 표는 두 줄 행으로'],
             ['태블릿', '768px 이상', '표 머리 행이 보임. 입력칸 글자는 마우스 기기에서만 14px'],
-            ['PC', '1024px 이상', '담당자 왼쪽 메뉴가 펼쳐짐(그보다 좁으면 위 줄의 메뉴 버튼)'],
+            ['PC', '1024px 이상', '로그인 화면이 두 칸(서비스 이름과 카드)으로 나뉨'],
             ['넓은 PC', '1280px 이상', '표에 기수와 학교 열이 따로 생김(좁으면 이름 아래)'],
           ]}
         />
