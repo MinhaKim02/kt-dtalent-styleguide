@@ -20,6 +20,10 @@
   margin: 0;
 }
 .prose code,
+td:first-child .doc-code {
+  white-space: nowrap;
+}
+
 .doc-code {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 0.875em;

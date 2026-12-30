@@ -22,8 +22,8 @@ import { nav } from '../nav'
 /* ───────── 소개 ───────── */
 
 const principles = [
-  ['흑백이 일을 하고, 레드는 서명만 한다', '글자, 버튼, 선은 회색 단계로만 만듭니다. KT 레드는 KT 스퀘어와 로고, 첫 화면 그래픽에만 씁니다.'],
-  ['조용한 업무 도구', '담당자는 수십 건을 이어서 검토합니다. 오래 봐도 피곤하지 않게 그림자와 테두리를 줄이고, 면의 차이로 나눕니다.'],
+  ['흑백이 일을 하고, 브랜드 색은 표식에만 쓴다', '글자, 버튼, 선은 회색 단계로만 만듭니다. 새싹 초록은 디인재 캐릭터와 첫 화면 배경에, KT 레드는 로고 안에만 둡니다.'],
+  ['조용한 업무 도구', '담당자는 수십 건을 이어서 검토합니다. 오래 봐도 피곤하지 않게 그림자를 줄이고, 옅은 선과 면의 차이로 나눕니다.'],
   ['할 일이 먼저 보인다', '상태 바탕색은 손댈 일이 있는 상태에만 깔고, 목록은 담당자가 손댈 순서로 보여 줍니다.'],
   ['모양으로도 구분한다', '색만으로 뜻을 전하지 않습니다. 상태 배지는 점과 글자, 비고는 아이콘과 글자입니다.'],
   ['주요 버튼은 화면에 하나', '검정 버튼은 그 화면의 결정 하나에만 씁니다.'],
@@ -461,14 +461,14 @@ export function ImportPatternPage() {
                     <td className="border-b border-line-subtle px-3 py-3">김예시</td>
                     <td className="border-b border-line-subtle px-3 py-3 text-danger-text">빈칸</td>
                     <td className="border-b border-line-subtle px-3 py-3 tabular-nums">010-1234-5678</td>
-                    <td className="border-b border-line-subtle px-3 py-3">이메일을 입력하세요</td>
+                    <td className="border-b border-line-subtle px-3 py-3">이메일을 입력해 주세요</td>
                   </tr>
                   <tr>
                     <td className="border-b border-line-subtle px-3 py-3 pl-0 tabular-nums">9</td>
                     <td className="border-b border-line-subtle px-3 py-3">이예시</td>
                     <td className="border-b border-line-subtle px-3 py-3">lee@example.com</td>
                     <td className="border-b border-line-subtle px-3 py-3 text-danger-text tabular-nums">1234</td>
-                    <td className="border-b border-line-subtle px-3 py-3">0으로 시작하는 9~11자리 숫자로 입력하세요</td>
+                    <td className="border-b border-line-subtle px-3 py-3">0으로 시작하는 9~11자리 숫자로 입력해 주세요</td>
                   </tr>
                 </tbody>
               </table>
@@ -537,7 +537,8 @@ export function WritingPage() {
     <DocPage group={W} title="화면 문구" lead="사용자가 할 일을 먼저, 짧고 쉬운 말로 씁니다.">
       <Section title="규칙">
         <div className="flex flex-col gap-10">
-          <DoDont rule="할 행동을 먼저" yes={<span>직전 학기 평점을 입력하세요</span>} no={<span>평점 입력이 필요합니다</span>} />
+          <DoDont rule="말끝은 해요체" yes={<span>평점을 입력해 주세요</span>} no={<span>평점을 입력하세요</span>} />
+          <DoDont rule="할 행동을 먼저" yes={<span>직전 학기 평점을 입력해 주세요</span>} no={<span>평점 입력이 필요합니다</span>} />
           <DoDont
             rule="버튼은 동사로 끝냄"
             yes={
@@ -607,8 +608,8 @@ export function ErrorWritingPage() {
             }
             no={<Banner tone="danger" title="오류가 발생했습니다." />}
           />
-          <DoDont rule="다음에 할 일" yes={<span>새로고침해서 지금 상태를 확인하세요.</span>} no={<span>잠시 뒤 다시 시도하세요.</span>} />
-          <DoDont rule="서버 메시지를 그대로 보여 주지 않음" yes={<span>형식이 맞지 않는 항목이 있어요. 입력한 내용을 확인하세요.</span>} no={<span>요청 값이 올바르지 않습니다.</span>} />
+          <DoDont rule="다음에 할 일" yes={<span>새로고침해서 지금 상태를 확인해 주세요.</span>} no={<span>잠시 뒤 다시 시도하세요.</span>} />
+          <DoDont rule="서버 메시지를 그대로 보여 주지 않음" yes={<span>형식이 맞지 않는 항목이 있어요. 입력한 내용을 확인해 주세요.</span>} no={<span>요청 값이 올바르지 않습니다.</span>} />
           <DoDont rule="사용자 탓을 하지 않음" yes={<FormError>이메일이나 비밀번호가 맞지 않아요.</FormError>} no={<FormError>잘못 입력했어요.</FormError>} />
           <DoDont rule="입력이 남아 있으면 알림" yes={<span>서버에 연결하지 못했어요. 입력한 내용은 그대로 있어요.</span>} no={<span>연결 실패</span>} />
           <DoDont rule="물어볼 곳" yes={<span>담당자 화면은 개발팀, 장학생 화면은 담당자</span>} no={<span>고객센터에 문의하세요</span>} />

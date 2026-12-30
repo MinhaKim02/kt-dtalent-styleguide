@@ -6,8 +6,9 @@
   "scripts": {
     "frontend": "node scripts/fetch-frontend.mjs",
     "dev": "npm run frontend && vite",
-    "build": "npm run frontend && vite build && node scripts/spa-fallback.mjs",
-    "preview": "vite preview"
+    "build": "npm run frontend && npm run check && vite build && node scripts/spa-fallback.mjs",
+    "preview": "vite preview",
+    "check": "node scripts/check-tokens.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.105.3",
