@@ -1,0 +1,105 @@
+import type { ReactNode } from 'react'
+import { Check, X } from 'lucide-react'
+import { cn } from '@fe/lib/cn'
+
+// 글로만 설명하던 내용을 그림으로 보여 주는 조각들
+
+const base = import.meta.env.BASE_URL
+
+// 서비스 실제 화면 캡처. 목업 데이터로 찍었다(public/screens)
+export function Screen({ src, alt, caption, phone, className }: { src: string; alt: string; caption?: ReactNode; phone?: boolean; className?: string }) {
+  return (
+    <figure className={cn('m-0 flex flex-col gap-2', className)}>
+      <a href={`${base}screens/${src}`} target="_blank" rel="noreferrer" className={cn('block overflow-hidden bg-surface ring-1 ring-line-subtle transition-shadow hover:ring-line', phone ? 'rounded-xl' : 'rounded-lg')}>
+        <img src={`${base}screens/${src}`} alt={alt} loading="lazy" className="block h-auto w-full" />
+        <span className="sr-only">새 탭에서 크게 보기</span>
+      </a>
+      {caption && <figcaption className="text-caption text-ink-3">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+// 화면 캡처 위에 번호를 찍고 아래에 설명을 붙인다. top은 그림 높이 기준 %
+export function Annotated({ src, alt, marks }: { src: string; alt: string; marks: { top: number; title: string; text: ReactNode }[] }) {
+  return (
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
+      <div className="relative overflow-hidden rounded-lg bg-surface ring-1 ring-line-subtle">
+        <img src={`${base}screens/${src}`} alt={alt} loading="lazy" className="block h-auto w-full" />
+        {marks.map((m, i) => (
+          <span key={m.title} aria-hidden className="absolute left-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-caption font-semibold text-on-action tabular-nums shadow-2" style={{ top: `${m.top}%` }}>
+            {i + 1}
+          </span>
+        ))}
+      </div>
+      <ol className="m-0 flex list-none flex-col gap-5 p-0">
+        {marks.map((m, i) => (
+          <li key={m.title} className="flex gap-3">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-caption font-semibold text-on-action tabular-nums">{i + 1}</span>
+            <span className="flex flex-col gap-1">
+              <span className="text-label">{m.title}</span>
+              <span className="text-body text-ink-2">{m.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+// 이렇게 / 이렇게 쓰지 않음. 예시는 실제 컴포넌트로 그린다
+export function DoDont({ rule, yes, no, note }: { rule: string; yes: ReactNode; no: ReactNode; note?: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="m-0 text-label">{rule}</p>
+      <div className="grid gap-3 md:grid-cols-2">
+        <Example good>{yes}</Example>
+        <Example>{no}</Example>
+      </div>
+      {note && <p className="m-0 text-caption text-ink-3">{note}</p>}
+    </div>
+  )
+}
+
+function Example({ good, children }: { good?: boolean; children: ReactNode }) {
+  const Icon = good ? Check : X
+  return (
+    <div className={cn('flex flex-col gap-4 rounded-lg border-t-2 bg-canvas p-5', good ? 'border-success-dot' : 'border-danger-line')}>
+      <span className={cn('flex items-center gap-1.5 text-label-sm', good ? 'text-success-text' : 'text-danger-text')}>
+        <Icon size={16} strokeWidth={2.5} aria-hidden />
+        {good ? '이렇게' : '이렇게 쓰지 않음'}
+      </span>
+      <div inert className="flex min-h-10 flex-wrap items-center gap-2 text-body text-ink">{children}</div>
+    </div>
+  )
+}
+
+// 단계 흐름. 번호와 짧은 제목, 그 아래 화면에서 보이는 것
+export function Steps({ items, className }: { items: { title: string; text: ReactNode; visual?: ReactNode }[]; className?: string }) {
+  return (
+    <ol className={cn('m-0 grid list-none gap-4 p-0 md:grid-flow-col md:auto-cols-fr', className)}>
+      {items.map((it, i) => (
+        <li key={it.title} className="flex flex-col gap-3 border-t-2 border-ink pt-4">
+          <span className="text-label-sm text-ink-3 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+          <span className="text-title-2">{it.title}</span>
+          {it.visual && <div inert className="flex min-h-12 items-center">{it.visual}</div>}
+          <span className="text-body text-ink-2">{it.text}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+// 예시 칸 하나에 이름표를 붙인다. 알림 고르기처럼 여러 예시를 나란히 둘 때
+// 예시는 inert라 눌리거나 스크린리더가 실제 알림으로 읽지 않는다. 직접 해 보는 버튼은 action에
+export function Tile({ title, meta, children, action, className }: { title: string; meta?: ReactNode; children: ReactNode; action?: ReactNode; className?: string }) {
+  return (
+    <div className={cn('flex flex-col gap-4 rounded-lg bg-canvas p-5', className)}>
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-label">{title}</span>
+        {meta && <span className="text-caption text-ink-3">{meta}</span>}
+      </div>
+      <div inert className="flex flex-1 flex-col justify-center gap-3 rounded-md bg-surface p-4 ring-1 ring-line-subtle">{children}</div>
+      {action}
+    </div>
+  )
+}

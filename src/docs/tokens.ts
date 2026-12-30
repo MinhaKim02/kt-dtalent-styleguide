@@ -17,7 +17,11 @@ type Raw = {
 export const tokens = raw as unknown as Raw
 
 // 설명 끝의 날짜 메모(예: "(11/12)")는 작업 기록이라 문서에서는 뺀다
-export const usage = (t: { usage?: string }) => (t.usage ?? '').replace(/\s*\(\d{1,2}\/\d{1,2}\)/g, '').trim()
+export const usage = (t: { usage?: string }) => (t.usage ?? '')
+    .replace(/\s*\(\d{1,2}\/\d{1,2}(\s*결정)?\)/g, '')
+    .replace(/,\s*\d{1,2}\/\d{1,2}(\s*결정)?(?=\))/g, '')
+    .replace(/\(\d{1,2}\/\d{1,2}\s+/g, '(')
+    .trim()
 
 const colorMap = Object.fromEntries(tokens.color.tokens.map((c) => [c.name, c.value]))
 

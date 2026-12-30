@@ -2,7 +2,7 @@
 // 스타일가이드는 이 폴더의 tokens.json과 공통 컴포넌트를 그대로 불러와 그린다.
 // FRONTEND_DIR을 주면 받지 않고 그 폴더를 쓴다(내 컴퓨터의 프론트 폴더로 바로 확인할 때).
 import { execSync } from 'node:child_process'
-import { existsSync, rmSync, symlinkSync } from 'node:fs'
+import { copyFileSync, existsSync, rmSync, symlinkSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const target = resolve('.frontend')
@@ -23,3 +23,10 @@ if (local) {
 const sha = execSync('git rev-parse --short HEAD', { cwd: target }).toString().trim()
 const date = execSync('git log -1 --format=%cs', { cwd: target }).toString().trim()
 console.log(`프론트 main ${sha} (${date})`)
+
+// 파비콘은 서비스와 같은 그림을 쓴다. 프론트가 바꾸면 다음 빌드에 따라 바뀐다
+for (const f of ['favicon.png', 'apple-touch-icon.png']) {
+  const from = resolve(target, 'public', f)
+  if (!existsSync(from)) throw new Error(`프론트에 public/${f}가 없어요. 파비콘 경로를 확인해 주세요.`)
+  copyFileSync(from, resolve('public', f))
+}

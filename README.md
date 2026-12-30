@@ -23,6 +23,8 @@ KT디지털인재장학생 통합 운영 플랫폼의 디자인 기준과 컴포
 | 버튼, 배지, 표, 대화상자 같은 컴포넌트 | 프론트 레포 `src/components` |
 | 아이콘 목록 | 프론트 레포에서 `lucide-react`로 불러온 아이콘을 빌드할 때 모음 |
 | 설명 글 | 이 레포 `src/pages` |
+| 파비콘 | 프론트 레포 `public/favicon.png`, `apple-touch-icon.png`를 빌드할 때 복사 |
+| 실제 화면 캡처 | 이 레포 `public/screens`. 프론트 개발 서버의 목업 데이터로 찍은 그림이라, 화면이 크게 바뀌면 다시 찍어 바꿉니다. 목록 화면(list.webp)은 번호 위치(`Guides.tsx`의 `marks` top %)도 함께 맞춥니다 |
 
 빌드할 때 `scripts/fetch-frontend.mjs`가 프론트 레포 main을 `.frontend`에 받아 옵니다. 프론트에서 토큰이나 컴포넌트를 고치면 다음 빌드에 그대로 반영됩니다. 사이트 맨 아래에 어느 프론트 커밋으로 그렸는지 표시됩니다.
 

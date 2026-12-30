@@ -214,7 +214,20 @@ export function TypographyPage() {
 
 /* ───────── 간격과 레이아웃 ───────── */
 
-const size = (n: string) => tokens.size.tokens.find((t) => t.name === n)!
+const size = (n: string) => tokens.size.tokens.find((t) => t.name === n) ?? { name: n, value: '0', usage: '' }
+
+// 간격 그림. 실제 간격만큼 띄우고 그 자리에 이름을 붙인다
+function Gap({ px, label }: { px: '8' | '16' | '24'; label: string }) {
+  const h = { '8': 'h-2', '16': 'h-4', '24': 'h-6' }[px]
+  return (
+    <span className={cn('relative flex items-center', h)}>
+      <span aria-hidden className="absolute inset-x-0 inset-y-0 bg-warning-bg" />
+      <span className="absolute left-full ml-4 text-caption whitespace-nowrap text-warning-text tabular-nums max-xl:hidden">
+        {px}px {label}
+      </span>
+    </span>
+  )
+}
 
 export function LayoutPage() {
   return (
@@ -235,6 +248,20 @@ export function LayoutPage() {
       </Section>
 
       <Section title="무엇과 무엇 사이">
+        <Preview>
+          <div className="flex max-w-md flex-col rounded-lg bg-surface p-8 ring-1 ring-line-subtle">
+            <span className="text-title-2">성적 정보</span>
+            <Gap px="16" label="카드 제목과 내용" />
+            <span className="text-label">학기 평점</span>
+            <Gap px="8" label="라벨과 입력칸" />
+            <span className="h-control-h rounded-md ring-1 ring-line-input" />
+            <Gap px="24" label="입력 항목끼리" />
+            <span className="text-label">취득 학점</span>
+            <Gap px="8" label="라벨과 입력칸" />
+            <span className="h-control-h rounded-md ring-1 ring-line-input" />
+          </div>
+        </Preview>
+        <p className="m-0 text-caption text-ink-3 xl:hidden">노란 띠: 카드 제목과 내용 16px, 라벨과 입력칸 8px, 입력 항목끼리 24px</p>
         <RuleTable
           head={['관계', '간격', '예']}
           rows={[
@@ -286,9 +313,33 @@ export function LayoutPage() {
       </Section>
 
       <Section title="폭">
+        <Text>본문 폭은 화면에 무엇이 있는지로 고릅니다. 막대 길이는 실제 비율입니다.</Text>
+        <Preview>
+          <div className="flex flex-col gap-5">
+            {[
+              ['page-wide', '표가 있는 목록, 현황, 검토'],
+              ['page-list', '상세(두 칸), 카드 목록'],
+              ['page-form', '입력만 하는 폼'],
+              ['auth-card-w', '로그인 카드'],
+            ]
+              .filter(([n]) => tokens.size.tokens.some((t) => t.name === n))
+              .map(([n, what]) => (
+              <div key={n} className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <Code>{n}</Code>
+                  <span className="text-caption text-ink-3 tabular-nums">{size(n).value}</span>
+                  <span className="text-caption text-ink-2">{what}</span>
+                </div>
+                <span className="h-6 rounded-xs bg-ink" style={{ width: `calc(${parseInt(size(n).value)} / ${parseInt(size('page-wide')?.value ?? '1200')} * 100%)` }} />
+              </div>
+            ))}
+          </div>
+        </Preview>
         <RuleTable
           head={['토큰', '값', '쓰는 곳']}
-          rows={['page-wide', 'page-list', 'page-form', 'page-narrow', 'page-brand', 'auth-card-w', 'detail-side-w', 'dialog-w', 'toast-max-w', 'sidebar-w'].map((n) => [<Code key={n}>{n}</Code>, size(n).value, usage(size(n))])}
+          rows={['page-wide', 'page-list', 'detail-side-w', 'page-form', 'page-narrow', 'page-brand', 'auth-card-w', 'dialog-w', 'toast-max-w', 'sidebar-w']
+            .filter((n) => tokens.size.tokens.some((t) => t.name === n))
+            .map((n) => [<Code key={n}>{n}</Code>, size(n).value, usage(size(n))])}
         />
         <RuleTable
           head={['화면 종류', '폭', '예']}
