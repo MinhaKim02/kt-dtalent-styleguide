@@ -5,13 +5,16 @@ export type NavGroup = { label: string; items: NavItem[] }
 export const nav: NavGroup[] = [
   {
     label: '시작하기',
-    items: [{ path: '/', label: '소개' }],
+    items: [
+      { path: '/', label: '소개' },
+      { path: '/changes', label: '업데이트 기록' },
+    ],
   },
   {
     label: '기본 요소',
     items: [
       { path: '/foundations/color', label: '색' },
-      { path: '/foundations/typography', label: '글자' },
+      { path: '/foundations/typography', label: '타이포그래피' },
       { path: '/foundations/layout', label: '간격과 레이아웃' },
       { path: '/foundations/surface', label: '모서리와 면' },
       { path: '/foundations/interaction', label: '상호작용 상태' },
@@ -40,7 +43,7 @@ export const nav: NavGroup[] = [
   {
     label: '패턴',
     items: [
-      { path: '/patterns/feedback', label: '알림 고르기' },
+      { path: '/patterns/feedback', label: '알림 선택' },
       { path: '/patterns/submit', label: '저장과 제출' },
       { path: '/patterns/list', label: '목록' },
       { path: '/patterns/import', label: '엑셀 일괄 등록' },

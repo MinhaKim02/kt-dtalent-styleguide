@@ -66,7 +66,7 @@ function Example({ good, children }: { good?: boolean; children: ReactNode }) {
     <div className={cn('flex flex-col gap-4 rounded-lg border-t-2 bg-canvas p-5', good ? 'border-success-dot' : 'border-danger-line')}>
       <span className={cn('flex items-center gap-1.5 text-label-sm', good ? 'text-success-text' : 'text-danger-text')}>
         <Icon size={16} strokeWidth={2.5} aria-hidden />
-        {good ? '이렇게' : '이렇게 쓰지 않음'}
+        {good ? 'Do' : "Don't"}
       </span>
       <div inert className="flex min-h-10 flex-wrap items-center gap-2 text-body text-ink">{children}</div>
     </div>
@@ -89,7 +89,7 @@ export function Steps({ items, className }: { items: { title: string; text: Reac
   )
 }
 
-// 예시 칸 하나에 이름표를 붙인다. 알림 고르기처럼 여러 예시를 나란히 둘 때
+// 예시 칸 하나에 라벨을 붙인다. 알림 선택처럼 여러 예시를 나란히 둘 때
 // 예시는 inert라 눌리거나 스크린리더가 실제 알림으로 읽지 않는다. 직접 해 보는 버튼은 action에
 export function Tile({ title, meta, children, action, className }: { title: string; meta?: ReactNode; children: ReactNode; action?: ReactNode; className?: string }) {
   return (
@@ -100,6 +100,17 @@ export function Tile({ title, meta, children, action, className }: { title: stri
       </div>
       <div inert className="flex flex-1 flex-col justify-center gap-3 rounded-md bg-surface p-4 ring-1 ring-line-subtle">{children}</div>
       {action}
+    </div>
+  )
+}
+
+// 쓰인 화면: 이 컴포넌트가 실제 서비스 어디에 있는지 캡처로 보여 준다
+export function UsedIn({ items }: { items: { src: string; alt: string; caption: string; phone?: boolean }[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+      {items.map((it) => (
+        <Screen key={it.src + it.caption} src={it.src} alt={it.alt} caption={it.caption} phone={it.phone} />
+      ))}
     </div>
   )
 }

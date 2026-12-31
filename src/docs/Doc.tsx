@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import { ArrowRight } from 'lucide-react'
 import { cn } from '@fe/lib/cn'
 
 // 문서 페이지의 공통 조각. 모든 페이지가 같은 순서와 모양으로 읽히게 한다
@@ -49,7 +51,7 @@ export function Text({ children }: { children: ReactNode }) {
   return <div className="prose flex flex-col gap-3 text-body-long text-ink-2">{children}</div>
 }
 
-// 실제 컴포넌트를 그리는 자리. 서비스 화면처럼 회색 바탕 위에 놓는다
+// 실제 컴포넌트를 그리는 자리. 서비스 화면처럼 회색 배경 위에 놓는다
 export function Preview({ children, caption, className, surface }: { children: ReactNode; caption?: ReactNode; className?: string; surface?: boolean }) {
   return (
     <figure className="m-0 flex flex-col gap-2">
@@ -59,7 +61,7 @@ export function Preview({ children, caption, className, surface }: { children: R
   )
 }
 
-// 미리보기 안에서 이름표를 붙여 나란히 보여 줄 때
+// 미리보기 안에서 라벨을 붙여 나란히 보여 줄 때
 export function Specimen({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
   return (
     <div className={cn('flex flex-col items-start gap-3', className)}>
@@ -99,12 +101,12 @@ export function RuleTable({ head, rows, className }: { head: ReactNode[]; rows: 
   )
 }
 
-// 쓴다 / 쓰지 않는다
+// 사용 / 사용하지 않음
 export function UseWhen({ yes, no }: { yes: ReactNode[]; no: ReactNode[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <List title="쓴다" items={yes} />
-      <List title="쓰지 않는다" items={no} muted />
+      <List title="사용" items={yes} />
+      <List title="사용하지 않음" items={no} muted />
     </div>
   )
 }
@@ -141,4 +143,101 @@ export function Rules({ items }: { items: ReactNode[] }) {
 
 export function Code({ children }: { children: ReactNode }) {
   return <code className="doc-code">{children}</code>
+}
+
+/* ───────── 컴포넌트 페이지 공통 구역 ─────────
+   순서: 언제 쓰나 → 구성 → 종류, 크기, 상태 → 쓰는 법 → 접근성 → 코드 → 관련 */
+
+// 구성 그림 안에서 부분에 번호를 붙인다. 번호는 부분 바깥(side 쪽)에 놓아 글자를 가리지 않는다
+const markSide = {
+  top: '-top-7 left-1/2 -translate-x-1/2',
+  bottom: '-bottom-7 left-1/2 -translate-x-1/2',
+  left: 'top-1/2 -left-8 -translate-y-1/2',
+  right: 'top-1/2 -right-8 -translate-y-1/2',
+}
+export function Mark({ n, children, className, side = 'top' }: { n: number; children: ReactNode; className?: string; side?: keyof typeof markSide }) {
+  return (
+    <span className={cn('relative inline-flex', className)}>
+      {children}
+      <span aria-hidden className={cn('absolute z-10 flex size-5 items-center justify-center rounded-full bg-ink text-caption font-semibold text-on-action tabular-nums', markSide[side])}>
+        {n}
+      </span>
+    </span>
+  )
+}
+
+// 구성: 번호를 붙인 실제 컴포넌트와 부분 설명
+export function Anatomy({ children, parts, surface }: { children: ReactNode; parts: [string, ReactNode][]; surface?: boolean }) {
+  return (
+    <div className="flex flex-col gap-6">
+      <div inert className={cn('rounded-lg px-12 py-12 max-md:px-10', surface ? 'border border-line-subtle bg-surface' : 'bg-canvas')}>
+        {children}
+      </div>
+      <ol className="m-0 grid list-none gap-x-8 gap-y-4 p-0 md:grid-cols-2">
+        {parts.map(([name, text], i) => (
+          <li key={name} className="flex gap-3">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-caption font-semibold text-on-action tabular-nums">{i + 1}</span>
+            <span className="flex flex-col gap-1">
+              <span className="text-label">{name}</span>
+              <span className="text-body text-ink-2">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+// 접근성: 기본 지원(키보드, 스크린 리더, 시각)과 화면을 만들 때 추가로 지원해야 할 것. 없는 줄은 뺀다
+export function A11y({ keyboard, reader, visual, todo }: { keyboard?: ReactNode; reader?: ReactNode; visual?: ReactNode; todo?: ReactNode[] }) {
+  const rows = (
+    [
+      ['키보드', keyboard],
+      ['스크린 리더', reader],
+      ['시각', visual],
+    ] as const
+  ).filter(([, v]) => v)
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-label">기본 지원</p>
+        <RuleTable head={['항목', '내용']} rows={rows.map(([k, v]) => [k, v])} />
+      </div>
+      {todo && todo.length > 0 && (
+        <div className="flex flex-col gap-3">
+          <p className="m-0 text-label">추가로 지원해야 할 것</p>
+          <Rules items={todo} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+// 코드: 자주 쓰는 속성. [이름, 값, 기본값, 설명]
+export function Props({ rows }: { rows: [string, string, string, ReactNode][] }) {
+  return (
+    <RuleTable
+      head={['속성', '타입', '기본값', '설명']}
+      rows={rows.map(([name, type, def, desc]) => [<Code key="n">{name}</Code>, <span key="t" className="doc-mono text-caption">{type}</span>, def ? <span key="d" className="whitespace-nowrap"><Code>{def}</Code></span> : '–', desc])}
+    />
+  )
+}
+
+// 관련: 같이 보거나 대신 쓰는 컴포넌트와 패턴
+export function Related({ items }: { items: { to: string; label: string; text: string }[] }) {
+  return (
+    <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
+      {items.map((it) => (
+        <li key={it.to + it.label}>
+          <Link to={it.to} className="group flex h-full flex-col gap-1 rounded-lg p-5 text-ink no-underline ring-1 ring-line-subtle transition-shadow hover:ring-line">
+            <span className="flex items-center justify-between text-label">
+              {it.label}
+              <ArrowRight size={16} strokeWidth={2} aria-hidden className="text-ink-3 transition-transform group-hover:translate-x-1 group-hover:text-ink" />
+            </span>
+            <span className="text-body text-ink-3">{it.text}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
 }

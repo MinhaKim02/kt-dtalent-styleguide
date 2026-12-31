@@ -95,7 +95,7 @@ export function Layout() {
         <footer className="mt-auto border-t border-line-subtle py-6 text-caption text-ink-3">
           <div className="mx-auto flex w-full max-w-[76rem] flex-wrap justify-between gap-x-6 gap-y-1 px-5 md:px-10 lg:px-16">
             <span>
-              색, 글자, 컴포넌트는 서비스 코드에서 바로 불러와 그려요. 기준: 프론트 main{' '}
+              색, 타이포그래피, 컴포넌트는 서비스 코드에서 바로 불러와 그려요. 기준: 프론트 main{' '}
               <a href={`https://github.com/kt-dtalent-platform/frontend/commit/${__FRONTEND_SHA__}`} className="text-ink-2">
                 {__FRONTEND_SHA__}
               </a>{' '}
@@ -112,7 +112,7 @@ export function Layout() {
 }
 
 // 왼쪽 메뉴. 묶음 이름은 진한 굵은 글자, 항목은 왼쪽 세로선 안쪽으로 한 단계 들여서 묶음과 항목을 나눈다.
-// 고른 표시(흰 바탕) 하나가 위아래로 미끄러져 옮겨 가고, 현재 항목 앞에는 세로 막대가 놓인다
+// 고른 표시(흰 배경) 하나가 위아래로 미끄러져 옮겨 가고, 현재 항목 앞에는 세로 막대가 놓인다
 function SideNav({ pathname }: { pathname: string }) {
   const ref = useRef<HTMLElement>(null)
   const [mark, setMark] = useState<{ x: number; y: number; w: number; h: number; ready: boolean } | null>(null)

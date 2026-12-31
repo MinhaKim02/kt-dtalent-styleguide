@@ -18,16 +18,17 @@ import { Annotated, DoDont, Screen, Steps, Tile } from '../docs/Visual'
 import { useCountUp } from '../docs/motion'
 import { tokens } from '../docs/tokens'
 import { nav } from '../nav'
+import { changes } from '../docs/changes'
 
 /* ───────── 소개 ───────── */
 
 const principles = [
-  ['흑백이 일을 하고, 브랜드 색은 표식에만 쓴다', '글자, 버튼, 선은 회색 단계로만 만듭니다. 새싹 초록은 디인재 캐릭터와 첫 화면 배경에, KT 레드는 로고 안에만 둡니다.'],
+  ['흑백이 일을 하고, 브랜드 색은 표식에만 쓴다', '텍스트, 버튼, 선은 회색 단계로만 만듭니다. 새싹 초록은 디인재 캐릭터와 첫 화면 배경에, KT 레드는 로고 안에만 둡니다.'],
   ['조용한 업무 도구', '담당자는 수십 건을 이어서 검토합니다. 오래 봐도 피곤하지 않게 그림자를 줄이고, 옅은 선과 면의 차이로 나눕니다.'],
-  ['할 일이 먼저 보인다', '상태 바탕색은 손댈 일이 있는 상태에만 깔고, 목록은 담당자가 손댈 순서로 보여 줍니다.'],
-  ['모양으로도 구분한다', '색만으로 뜻을 전하지 않습니다. 상태 배지는 점과 글자, 비고는 아이콘과 글자입니다.'],
-  ['주요 버튼은 화면에 하나', '검정 버튼은 그 화면의 결정 하나에만 씁니다.'],
-  ['할 행동을 먼저 쓴다', '화면 문구는 사용자가 할 일을 먼저 말하고, 오류는 이유와 고치는 법을 함께 씁니다.'],
+  ['할 일이 먼저 보인다', '상태 배경색은 손댈 일이 있는 상태에만 깔고, 목록은 담당자가 손댈 순서로 보여 줍니다.'],
+  ['모양으로도 구분한다', '색만으로 뜻을 전하지 않습니다. 상태 배지는 점과 텍스트, 비고는 아이콘과 텍스트입니다.'],
+  ['Primary 버튼은 화면에 하나', '검정 버튼은 그 화면의 결정 하나에만 씁니다.'],
+  ['할 일을 먼저 쓴다', '화면 문구는 사용자가 할 일을 먼저 말하고, 오류는 이유와 고치는 법을 함께 씁니다.'],
 ]
 
 const iconCount = Object.keys(usedIn).length
@@ -73,7 +74,7 @@ const groupVisual: Record<string, ReactNode> = {
 export function HomePage() {
   return (
     <article className="flex flex-col gap-20 md:gap-24">
-      {/* 첫 화면: 서비스 로그인 화면과 같은 민트 바탕과 회로선 */}
+      {/* 첫 화면: 서비스 로그인 화면과 같은 민트 배경과 회로선 */}
       <header className="hero relative isolate -mx-5 overflow-hidden md:-mx-0 md:rounded-xl">
         <BrandWash full />
         <div className="relative flex min-h-[26rem] flex-col justify-end gap-6 px-6 pt-24 pb-10 md:min-h-[32rem] md:px-12 md:pb-12">
@@ -89,7 +90,7 @@ export function HomePage() {
             </span>
           </h1>
           <p className="hero-line max-w-xl text-title-2 font-normal text-ink-2" style={{ animationDelay: '0.65s' }}>
-            장학생은 서류를 내고, 담당자는 검토합니다. 두 사람이 쓰는 화면의 색, 글자, 컴포넌트를 한곳에 모았습니다.
+            장학생은 서류를 내고, 담당자는 검토합니다. 두 사람이 쓰는 화면의 색, 타이포그래피, 컴포넌트를 한곳에 모았습니다.
           </p>
           <div className="hero-line flex flex-wrap gap-3 pt-2" style={{ animationDelay: '0.8s' }}>
             <Link to="/foundations/color" className={buttonClass({ variant: 'primary' })}>
@@ -104,13 +105,13 @@ export function HomePage() {
 
       <section data-reveal className="grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line-subtle py-10 md:grid-cols-4">
         <Stat value={tokens.color.tokens.length} label="색 토큰" />
-        <Stat value={styleCount} label="글자 스타일" />
+        <Stat value={styleCount} label="텍스트 스타일" />
         <Stat value={componentCount} label="컴포넌트 문서" />
         <Stat value={iconCount} label="서비스에서 쓰는 아이콘" />
       </section>
 
       <Section title="실제 화면">
-        <Text>스타일가이드의 색, 글자, 컴포넌트가 서비스에서 이렇게 쓰입니다. 화면은 목업 데이터로 찍었습니다. 누르면 크게 열립니다.</Text>
+        <Text>스타일가이드의 색, 타이포그래피, 컴포넌트가 서비스에서 이렇게 쓰입니다. 화면은 목업 데이터로 찍었습니다. 누르면 크게 열립니다.</Text>
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             <h3 className="m-0 text-label text-ink-3">장학생, 주로 휴대폰</h3>
@@ -184,10 +185,34 @@ export function HomePage() {
         </div>
       </Section>
 
+      <Section title="문서 읽는 법">
+        <Text>컴포넌트 페이지는 아래 순서로 씁니다. 필요 없는 구역은 뺍니다.</Text>
+        <ol className="m-0 grid list-none gap-x-8 gap-y-5 p-0 md:grid-cols-2">
+          {[
+            ['사용 시점', '사용할 때와 사용하지 않을 때. 대신 쓸 컴포넌트 링크'],
+            ['구성 요소', '번호를 붙인 실제 컴포넌트와 각 요소 이름'],
+            ['종류, 크기, 상태', 'Variant, Size, State와 쓰는 곳'],
+            ['사용 가이드', '규칙과 Do / Don\'t 예시'],
+            ['적용 화면', '서비스에 적용된 실제 화면'],
+            ['접근성', '기본 지원과 추가로 지원해야 할 것'],
+            ['Props', '자주 쓰는 속성 표'],
+            ['관련 컴포넌트', '같이 보면 좋은 컴포넌트와 패턴'],
+          ].map(([t, d], i) => (
+            <li key={t} className="flex gap-4 border-t border-line-subtle pt-4">
+              <span className="text-label-sm text-ink-3 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <span className="flex flex-col gap-1">
+                <span className="text-label">{t}</span>
+                <span className="text-body text-ink-2">{d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
       <Section title="코드와 함께 바뀝니다">
         <Rules
           items={[
-            <>색, 글자, 간격 같은 값은 프론트 레포의 <Code>design/tokens.json</Code>에서 읽습니다.</>,
+            <>색, 타이포그래피, 간격 같은 값은 프론트 레포의 <Code>design/tokens.json</Code>에서 읽습니다.</>,
             <>버튼, 배지, 표 같은 컴포넌트는 프론트 레포의 <Code>src/components</Code>를 그대로 불러와 그립니다.</>,
             '이 사이트는 매일 새벽 프론트 main을 받아 다시 만듭니다. 서비스에서 컴포넌트를 고치면 다음 날 여기도 바뀝니다.',
             '설명 글은 이 사이트 레포에 있어서, 규칙이 바뀌면 글은 따로 고칩니다.',
@@ -233,10 +258,10 @@ function FieldLook({ error }: { error?: string }) {
 export function FeedbackPatternPage() {
   const toast = useToast()
   return (
-    <DocPage group={P} title="알림 고르기" lead="알릴 내용의 범위와 사용자가 해야 할 일에 따라 알림 방법을 고릅니다.">
+    <DocPage group={P} title="알림 선택" lead="알릴 내용의 범위와 사용자가 해야 할 일에 따라 알림 방법을 정합니다.">
       <Section title="한눈에 보기">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <Tile title="칸 아래 문구" meta="입력칸 하나">
+          <Tile title="칸 아래 문구" meta="입력 필드 하나">
             <FieldLook error="만점 기준(4.5)보다 커요." />
           </Tile>
           <Tile title="줄 안 문구" meta="버튼 하나">
@@ -270,7 +295,7 @@ export function FeedbackPatternPage() {
           >
             <ToastLook>보완 요청을 보냈어요</ToastLook>
           </Tile>
-          <Tile title="확인 대화상자" meta="되돌릴 수 없는 행동 전" className="md:col-span-2 xl:col-span-1">
+          <Tile title="확인 대화상자" meta="되돌릴 수 없는 액션 전" className="md:col-span-2 xl:col-span-1">
             <DialogLook title="요청 공개하기" body="공개한 뒤에는 입력 항목을 바꿀 수 없어요." action="공개하기" />
           </Tile>
         </div>
@@ -279,11 +304,11 @@ export function FeedbackPatternPage() {
       <Section title="무엇을 고를까">
         <ol className="m-0 flex list-none flex-col p-0">
           {[
-            ['되돌릴 수 없는 행동을 하려고 하나요?', '확인 대화상자'],
-            ['입력칸 하나의 문제인가요?', '칸 아래 문구'],
+            ['되돌릴 수 없는 액션을 하려고 하나요?', '확인 대화상자'],
+            ['입력 필드 하나의 문제인가요?', '칸 아래 문구'],
             ['로그인이나 대화상자처럼 작은 폼의 실패인가요?', '폼 오류'],
             ['담당자가 남긴 사유인가요?', '보완 요청 메모'],
-            ['화면 전체에 해당하고 읽은 뒤 행동해야 하나요?', '배너'],
+            ['화면 전체와 관련 있고, 읽고 나서 할 일이 있나요?', '배너'],
             ['성공했는데 화면에 결과가 따로 보이지 않나요?', '토스트'],
           ].map(([q, a]) => (
             <li key={q} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-line-subtle py-4">
@@ -299,7 +324,7 @@ export function FeedbackPatternPage() {
       </Section>
 
       <Section title="규칙">
-        <Rules items={['성공은 토스트, 실패는 배너입니다.', '되돌릴 수 없는 행동만 대화상자로 한 번 더 묻습니다. 버튼 글자는 "확인" 대신 행동 이름입니다.', '화면의 버튼이나 결과가 이미 말하는 내용은 안내 문장으로 다시 쓰지 않습니다.']} />
+        <Rules items={['성공은 토스트, 실패는 배너입니다.', '되돌릴 수 없는 액션만 대화상자로 한 번 더 묻습니다. 버튼 라벨은 "확인" 대신 액션 이름입니다.', '화면의 버튼이나 결과가 이미 말하는 내용은 안내 문장으로 다시 쓰지 않습니다.']} />
       </Section>
     </DocPage>
   )
@@ -370,7 +395,7 @@ export function SubmitPatternPage() {
       <Section title="파일 올리기">
         <Rules
           items={[
-            '파일 첨부 버튼은 점선 테두리의 보조 버튼(32px)이고, 아래에 허용 형식과 용량을 한 줄로 씁니다.',
+            '파일 첨부 버튼은 점선 테두리의 Secondary 버튼(32px)이고, 아래에 허용 형식과 용량을 한 줄로 씁니다.',
             '끌어 놓는 동안에만 항목 둘레에 점선을 보여 줍니다.',
             '올리는 중에는 진행률, 끝나면 체크 표시가 나타납니다. 실패하면 이유와 [다시 시도].',
             '올리다 실패한 파일은 서버에서도 지워서, 바로 다시 올릴 수 있게 합니다.',
@@ -404,7 +429,7 @@ export function ListPatternPage() {
           src="list.webp"
           alt="제출 현황 목록 화면"
           marks={[
-            { top: 11.3, title: '제목 줄', text: '제목과 인원 수, 오른쪽에 페이지 행동 버튼' },
+            { top: 11.3, title: '제목 줄', text: '제목과 인원 수, 오른쪽에 페이지 액션 버튼' },
             { top: 24.6, title: '필터 줄', text: '상태 칩, 찾기, 오른쪽 끝에 내보내기. 모두 32px' },
             { top: 36, title: '표', text: '필터 줄과 16px 띄움. 열은 누구, 상태, 소속, 숫자, 비고 순서' },
             { top: 92.3, title: '아래 줄', text: '가운데 페이지 번호, 오른쪽 페이지당 개수' },
@@ -414,7 +439,7 @@ export function ListPatternPage() {
       <Section title="규칙">
         <Rules
           items={[
-            '고른 필터, 정렬, 쪽, 페이지당 개수는 주소에 남겨 새로고침과 링크 공유에도 유지합니다.',
+            '선택한 필터, 정렬, 쪽, 페이지당 개수는 주소에 남겨 새로고침과 링크 공유에도 유지합니다.',
             '새 결과가 오면 행 목록만 다시 나타납니다. 제목과 필터 줄은 움직이지 않습니다.',
             '서버가 아직 못 하는 기능의 버튼은 보이지 않게 합니다. 예: 마감 연장은 진행 중인 요청에서만.',
             '만들기 버튼은 목록을 불러오는 중이거나 실패해도 보입니다.',
@@ -432,8 +457,8 @@ export function ImportPatternPage() {
         <Steps
           className="md:grid-flow-row md:grid-cols-2 xl:grid-flow-col xl:grid-cols-none"
           items={[
-            { title: '기수 고르기', text: '없으면 새 기수를 만듭니다. 선발 연도 4자리만 입력하면 "2027년 선발"이 됩니다.' },
-            { title: '파일 올리기', text: '양식을 받아 채운 뒤 끌어다 놓거나 눌러서 고릅니다. 휴대폰은 고르기만.' },
+            { title: '기수 선택', text: '없으면 새 기수를 만듭니다. 선발 연도 4자리만 입력하면 "2027년 선발"이 됩니다.' },
+            { title: '파일 올리기', text: '양식을 받아 채운 뒤 끌어다 놓거나 눌러서 선택합니다. 휴대폰은 파일 선택만 됩니다.' },
             { title: '바로 검사', text: '서버로 보내기 전에 화면에서 읽어 고칠 것을 모두 보여 줍니다.' },
             { title: '등록', text: '고칠 것이 없으면 "N명을 등록해요" 표와 [N명 등록하기].' },
             { title: '안내 메일', text: '결과 화면에서 로그인 안내 메일을 보냅니다.' },
@@ -478,7 +503,7 @@ export function ImportPatternPage() {
         <Rules
           items={[
             '고칠 줄만 모든 열과 함께 보여 줍니다. 첫 열은 엑셀 줄 번호입니다.',
-            '문제 칸은 빨간 글자(빈 칸은 "빈칸"), 이유는 마지막 "고칠 점" 열입니다. 칸 바탕색과 툴팁은 쓰지 않습니다.',
+            '문제 칸은 빨간 텍스트(빈 칸은 "빈칸"), 이유는 마지막 "고칠 점" 열입니다. 칸 배경색과 툴팁은 쓰지 않습니다.',
             '이미 등록된 이메일처럼 서버가 알려 주는 문제도 같은 표에 넣습니다.',
             '표는 1280px 이상에서만, 좁으면 줄마다 카드로 보여 줍니다.',
           ]}
@@ -517,7 +542,7 @@ export function PasswordPatternPage() {
             '제목은 결과, 바로 아래 [메일 보내기] 줄이 할 일입니다.',
             '메일을 보내면 비밀번호가 새로 만들어지므로 파일과 화면의 비밀번호는 숨깁니다.',
             '파일은 이 화면에서 한 번만 받을 수 있어서, 받기 전에 화면을 떠나면 한 번 묻습니다.',
-            '엑셀의 모든 칸을 글자로 넣어 =, -로 시작하는 값이 수식으로 바뀌거나 앞자리 0이 사라지지 않게 합니다.',
+            '엑셀의 모든 칸을 텍스트 형식으로 넣어 =, -로 시작하는 값이 수식으로 바뀌거나 앞자리 0이 사라지지 않게 합니다.',
           ]}
         />
       </Section>
@@ -538,7 +563,7 @@ export function WritingPage() {
       <Section title="규칙">
         <div className="flex flex-col gap-10">
           <DoDont rule="말끝은 해요체" yes={<span>평점을 입력해 주세요</span>} no={<span>평점을 입력하세요</span>} />
-          <DoDont rule="할 행동을 먼저" yes={<span>직전 학기 평점을 입력해 주세요</span>} no={<span>평점 입력이 필요합니다</span>} />
+          <DoDont rule="할 일을 먼저" yes={<span>직전 학기 평점을 입력해 주세요</span>} no={<span>평점 입력이 필요합니다</span>} />
           <DoDont
             rule="버튼은 동사로 끝냄"
             yes={
@@ -617,7 +642,7 @@ export function ErrorWritingPage() {
       </Section>
       <Section title="어디에 두나">
         <div className="grid gap-4 md:grid-cols-3">
-          <Tile title="입력칸 하나" meta="그 칸 아래">
+          <Tile title="입력 필드 하나" meta="그 칸 아래">
             <FieldLook error="만점 기준(4.5)보다 커요." />
           </Tile>
           <Tile title="작은 폼의 서버 실패" meta="버튼 가까이 한 줄">
@@ -632,7 +657,7 @@ export function ErrorWritingPage() {
             </Banner>
           </Tile>
         </div>
-        <Text>입력칸 문제면 그 칸으로 포커스를 옮깁니다. 배너 제목은 실패한 행동, 본문은 이유와 할 일입니다.</Text>
+        <Text>입력 필드 문제면 그 칸으로 포커스를 옮깁니다. 배너 제목은 실패한 액션, 본문은 이유와 할 일입니다.</Text>
       </Section>
       <Section title="코드">
         <Text>
@@ -641,6 +666,36 @@ export function ErrorWritingPage() {
           </p>
         </Text>
       </Section>
+    </DocPage>
+  )
+}
+
+/* ───────── 업데이트 기록 ───────── */
+
+export function ChangesPage() {
+  return (
+    <DocPage group="시작하기" title="업데이트 기록" lead="이 스타일가이드에서 바뀐 것을 최근 순으로 적습니다. 컴포넌트 자체의 변경은 프론트 레포의 커밋 기록을 봅니다.">
+      <ol className="m-0 flex list-none flex-col p-0">
+        {changes.map((c) => (
+          <li key={c.date + c.title} data-reveal className="grid gap-3 border-t border-line-subtle py-8 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-8">
+            <span className="flex flex-col gap-1">
+              <time dateTime={c.date} className="text-label tabular-nums">
+                {c.date}
+              </time>
+              {c.pr && (
+                <a href={`https://github.com/MinhaKim02/kt-dtalent-styleguide/pull/${c.pr}`} target="_blank" rel="noreferrer" className="text-caption text-ink-3 underline-offset-4 hover:text-ink">
+                  PR #{c.pr}
+                  <span className="sr-only">(새 탭)</span>
+                </a>
+              )}
+            </span>
+            <span className="flex flex-col gap-3">
+              <h2 className="m-0 text-title-2">{c.title}</h2>
+              <Rules items={c.items} />
+            </span>
+          </li>
+        ))}
+      </ol>
     </DocPage>
   )
 }
