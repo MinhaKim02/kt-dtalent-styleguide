@@ -227,7 +227,7 @@ export function HomePage() {
 
 const P = '패턴'
 
-// 정지 화면용 토스트와 대화상자. 실제 컴포넌트는 화면 위에 떠서, 예시 칸 안에는 같은 모양만 그린다
+// 정지 화면용 토스트와 다이얼로그. 실제 컴포넌트는 화면 위에 떠서, 예시 칸 안에는 같은 모양만 그린다
 function ToastLook({ children }: { children: ReactNode }) {
   return <p className="m-0 w-fit rounded-md bg-ink px-5 py-3 text-body text-surface shadow-2">{children}</p>
 }
@@ -295,7 +295,7 @@ export function FeedbackPatternPage() {
           >
             <ToastLook>보완 요청을 보냈어요</ToastLook>
           </Tile>
-          <Tile title="확인 대화상자" meta="되돌릴 수 없는 액션 전" className="md:col-span-2 xl:col-span-1">
+          <Tile title="확인 다이얼로그" meta="되돌릴 수 없는 액션 전" className="md:col-span-2 xl:col-span-1">
             <DialogLook title="요청 공개하기" body="공개한 뒤에는 입력 항목을 바꿀 수 없어요." action="공개하기" />
           </Tile>
         </div>
@@ -304,9 +304,9 @@ export function FeedbackPatternPage() {
       <Section title="무엇을 고를까">
         <ol className="m-0 flex list-none flex-col p-0">
           {[
-            ['되돌릴 수 없는 액션을 하려고 하나요?', '확인 대화상자'],
+            ['되돌릴 수 없는 액션을 하려고 하나요?', '확인 다이얼로그'],
             ['입력 필드 하나의 문제인가요?', '칸 아래 문구'],
-            ['로그인이나 대화상자처럼 작은 폼의 실패인가요?', '폼 오류'],
+            ['로그인이나 다이얼로그처럼 작은 폼의 실패인가요?', '폼 오류'],
             ['담당자가 남긴 사유인가요?', '보완 요청 메모'],
             ['화면 전체와 관련 있고, 읽고 나서 할 일이 있나요?', '배너'],
             ['성공했는데 화면에 결과가 따로 보이지 않나요?', '토스트'],
@@ -324,7 +324,7 @@ export function FeedbackPatternPage() {
       </Section>
 
       <Section title="규칙">
-        <Rules items={['성공은 토스트, 실패는 배너입니다.', '되돌릴 수 없는 액션만 대화상자로 한 번 더 묻습니다. 버튼 라벨은 "확인" 대신 액션 이름입니다.', '화면의 버튼이나 결과가 이미 말하는 내용은 안내 문장으로 다시 쓰지 않습니다.']} />
+        <Rules items={['성공은 토스트, 실패는 배너입니다.', '되돌릴 수 없는 액션만 다이얼로그로 한 번 더 묻습니다. 버튼 라벨은 "확인" 대신 액션 이름입니다.', '화면의 버튼이나 결과가 이미 말하는 내용은 안내 문장으로 다시 쓰지 않습니다.']} />
       </Section>
     </DocPage>
   )
@@ -353,7 +353,7 @@ export function SubmitPatternPage() {
                   제출하는 중
                 </Button>
               ),
-              text: '확인 대화상자를 거친 뒤, 버튼이 "제출하는 중"으로 바뀌고 눌리지 않습니다.',
+              text: '확인 다이얼로그를 거친 뒤, 버튼이 "제출하는 중"으로 바뀌고 눌리지 않습니다.',
             },
             {
               title: '검토 대기',

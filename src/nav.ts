@@ -32,7 +32,7 @@ export const nav: NavGroup[] = [
       { path: '/components/selection', label: '체크박스와 라디오' },
       { path: '/components/filter-chips', label: '필터 칩' },
       { path: '/components/table', label: '데이터 테이블' },
-      { path: '/components/dialog', label: '대화상자' },
+      { path: '/components/dialog', label: '다이얼로그' },
       { path: '/components/banner', label: '배너' },
       { path: '/components/toast', label: '토스트' },
       { path: '/components/state', label: '불러오는 중과 빈 화면' },

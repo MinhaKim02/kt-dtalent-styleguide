@@ -286,7 +286,7 @@ export function LayoutPage() {
             ['페이지 제목 줄', '제목 왼쪽, 페이지 액션 버튼 오른쪽, 세로 가운데'],
             ['표의 텍스트 열과 상태 배지', '왼쪽'],
             ['표의 숫자 열과 날짜 열', '오른쪽, 고정폭 숫자. 열 이름도 같은 쪽'],
-            ['대화상자와 카드 아래 버튼', '오른쪽. 보조 왼쪽, 주요 오른쪽'],
+            ['다이얼로그와 카드 아래 버튼', '오른쪽. Secondary 왼쪽, Primary 오른쪽'],
             ['휴대폰 제출 폼 끝 버튼', '두 버튼이 반씩 나눠 전체 폭. 화면에 고정하지 않음'],
             ['빈 화면 문구, 첫 화면', '가운데. 가운데 정렬은 이 두 곳뿐'],
           ]}
@@ -417,7 +417,7 @@ export function SurfacePage() {
             ['카드', '카드, 표', 'surface 흰 면 + line 선 1px. 그림자 없음', '0'],
             ['고정', '상단 바', 'header 검정, 높이 40px', <Code key="z1">z-sticky</Code>],
             ['펼침', '메뉴, 선택 목록', 'shadow-2', <Code key="z2">z-popover</Code>],
-            ['대화상자', '확인 창, 입력 창', 'shadow-3 + 뒤 배경 scrim', <Code key="z3">z-dialog</Code>],
+            ['다이얼로그', '확인 창, 입력 창', 'shadow-3 + 뒤 배경 scrim', <Code key="z3">z-dialog</Code>],
             ['알림', '토스트', 'shadow-2', <Code key="z4">z-toast</Code>],
           ]}
         />
@@ -478,7 +478,7 @@ export function IconsPage() {
           rows={[
             ['16px', '2', '배지, 태그, 표 안 작은 버튼, 13~14px 텍스트 옆'],
             ['20px', '1.75', '기본. 버튼, 메뉴, 입력 필드, 배너'],
-            ['24px', '1.75', '빈 화면, 대화상자 제목 옆'],
+            ['24px', '1.75', '빈 화면, 다이얼로그 제목 옆'],
           ]}
         />
         <Rules
@@ -527,7 +527,7 @@ export function IconsPage() {
 const demos = [
   { name: '담당자 화면 전환', cls: 'animate-page-in', note: '4px 아래에서 떠오름' },
   { name: '장학생 화면 전환', cls: 'animate-page-in-expressive', note: '12px 아래에서 떠오름' },
-  { name: '대화상자', cls: 'animate-dialog-in', note: '96%에서 커지며 나타남' },
+  { name: '다이얼로그', cls: 'animate-dialog-in', note: '96%에서 커지며 나타남' },
   { name: '토스트', cls: 'animate-toast-in', note: '8px 아래에서 올라옴' },
   { name: '메뉴, 선택 목록', cls: 'animate-pop-down', note: '버튼 쪽에서 4px 미끄러져 나옴' },
   { name: '목록 새 결과', cls: 'animate-list-in', note: '흐린 상태에서 또렷해지며 살짝 올라옴' },

@@ -57,7 +57,7 @@ export function ButtonPage() {
 
       <Section title="사용 시점">
         <UseWhen
-          yes={['제출, 저장, 보내기, 확인 완료처럼 무언가를 할 때', '폼과 대화상자의 끝', '목록 위의 보조 액션: 내보내기, 고르기 해제']}
+          yes={['제출, 저장, 보내기, 확인 완료처럼 무언가를 할 때', '폼과 다이얼로그의 끝', '목록 위의 보조 액션: 내보내기, 고르기 해제']}
           no={[
             <>다른 화면으로 옮기기만 할 때. 링크나 행 전체 링크를 씁니다(<Link to="/components/table">데이터 테이블</Link>)</>,
             <>같은 일을 하는 방법이 여러 개일 때. <Link to="/components/menu-button">메뉴 버튼</Link>으로 묶습니다</>,
@@ -136,7 +136,7 @@ export function ButtonPage() {
           rows={[
             [<Code key="c">cta</Code>, '48px', '화면에 하나뿐인 대표 버튼(로그인, 비밀번호 바꾸기)'],
             [<Code key="m">md</Code>, '44px', '기본. 폼 끝의 임시 저장과 제출하기'],
-            [<Code key="d">default</Code>, '40px', '페이지 제목 줄의 액션, 대화상자 버튼'],
+            [<Code key="d">default</Code>, '40px', '페이지 제목 줄의 액션, 다이얼로그 버튼'],
             [<Code key="p">compact</Code>, '32px', '표 안, 구역 머리(정보 수정), 필터 줄, 파일 첨부'],
           ]}
         />
@@ -197,7 +197,7 @@ export function ButtonPage() {
             }
           />
         </div>
-        <Rules items={['대화상자와 폼 끝은 Secondary 왼쪽, Primary 오른쪽입니다.', 'KT 레드 버튼은 쓰지 않습니다. 레드는 로고에만 씁니다.', '점선 테두리는 파일 첨부 자리에만 씁니다.']} />
+        <Rules items={['다이얼로그와 폼 끝은 Secondary 왼쪽, Primary 오른쪽입니다.', 'KT 레드 버튼은 쓰지 않습니다. 레드는 로고에만 씁니다.', '점선 테두리는 파일 첨부 자리에만 씁니다.']} />
       </Section>
 
       <Section title="적용 화면">
@@ -237,7 +237,7 @@ export function ButtonPage() {
         <Related
           items={[
             { to: '/components/menu-button', label: '메뉴 버튼', text: '방법이 여러 개인 액션을 버튼 하나로' },
-            { to: '/components/dialog', label: '대화상자', text: '되돌릴 수 없는 액션을 한 번 더 확인' },
+            { to: '/components/dialog', label: '다이얼로그', text: '되돌릴 수 없는 액션을 한 번 더 확인' },
             { to: '/foundations/interaction', label: '상호작용 상태', text: '올림, 누름, 포커스, 비활성' },
             { to: '/writing', label: '화면 문구', text: '버튼 라벨 쓰는 법' },
           ]}
@@ -603,7 +603,7 @@ export function FieldPage() {
       </Section>
 
       <Section title="폼 오류">
-        <Text>로그인이나 대화상자처럼 작은 폼에서 서버가 실패하면, 상자 없이 버튼 가까이에 한 줄로 알립니다.</Text>
+        <Text>로그인이나 다이얼로그처럼 작은 폼에서 서버가 실패하면, 상자 없이 버튼 가까이에 한 줄로 알립니다.</Text>
         <Preview surface>
           <FormError>이메일이나 비밀번호가 맞지 않아요.</FormError>
         </Preview>
@@ -1009,21 +1009,21 @@ export function TablePage() {
   )
 }
 
-/* ───────── 대화상자 ───────── */
+/* ───────── 다이얼로그 ───────── */
 
 export function DialogPage() {
   const [confirm, setConfirm] = useState(false)
   const [form, setForm] = useState(false)
   const toast = useToast()
   return (
-    <DocPage group={G} title="대화상자" source={['components/ui/ConfirmDialog.tsx', 'components/ui/FormDialog.tsx']} lead="대화상자는 되돌릴 수 없는 액션을 한 번 더 확인하거나, 짧은 입력을 받습니다. 한 번에 하나만 엽니다.">
+    <DocPage group={G} title="다이얼로그" source={['components/ui/ConfirmDialog.tsx', 'components/ui/FormDialog.tsx']} lead="다이얼로그는 되돌릴 수 없는 액션을 한 번 더 확인하거나, 짧은 입력을 받습니다. 한 번에 하나만 엽니다.">
       <Preview>
         <div className="flex flex-wrap gap-3">
           <Button variant="primary" size="default" onClick={() => setConfirm(true)}>
-            확인 대화상자 열기
+            확인 다이얼로그 열기
           </Button>
           <Button size="default" onClick={() => setForm(true)}>
-            입력 대화상자 열기
+            입력 다이얼로그 열기
           </Button>
         </div>
       </Preview>
@@ -1060,7 +1060,7 @@ export function DialogPage() {
           no={[
             <>결과 알림. <Link to="/components/toast">토스트</Link>를 씁니다</>,
             '긴 폼. 화면으로 만듭니다',
-            '대화상자 위에 또 대화상자',
+            '다이얼로그 위에 또 다이얼로그',
           ]}
         />
       </Section>
@@ -1110,19 +1110,19 @@ export function DialogPage() {
         />
       </Section>
       <Section title="사용 가이드">
-        <Rules items={['Primary 버튼 라벨은 제목과 같은 동사입니다. "확인", "예"를 쓰지 않습니다.', '처리 중에는 버튼과 Esc가 막혀 닫히지 않습니다.', '대화상자 안 오류는 원인이 된 칸 아래에 붙입니다.']} />
+        <Rules items={['Primary 버튼 라벨은 제목과 같은 동사입니다. "확인", "예"를 쓰지 않습니다.', '처리 중에는 버튼과 Esc가 막혀 닫히지 않습니다.', '다이얼로그 안 오류는 원인이 된 칸 아래에 붙입니다.']} />
       </Section>
 
       <Section title="접근성">
         <A11y
-          keyboard="열리면 첫 입력 필드(없으면 취소 버튼)으로 포커스가 가고, 대화상자 밖으로 나가지 않습니다. Esc로 닫으면 연 버튼으로 돌아옵니다."
+          keyboard="열리면 첫 입력 필드(없으면 취소 버튼)으로 포커스가 가고, 다이얼로그 밖으로 나가지 않습니다. Esc로 닫으면 연 버튼으로 돌아옵니다."
           reader={
             <>
-              브라우저 기본 <Code>dialog</Code>를 씁니다. 제목은 <Code>aria-labelledby</Code>로 이어 열릴 때 읽힙니다. 확인 대화상자는 설명도 <Code>aria-describedby</Code>로 이어 함께 읽힙니다.
+              브라우저 기본 <Code>dialog</Code>를 씁니다. 제목은 <Code>aria-labelledby</Code>로 이어 열릴 때 읽힙니다. 확인 다이얼로그는 설명도 <Code>aria-describedby</Code>로 이어 함께 읽힙니다.
             </>
           }
-          todo={['처리 중에는 busy를 넘겨 닫히지 않게 합니다.', '대화상자 안 입력 필드가 있으면 첫 칸이 포커스를 받도록 순서를 맞춥니다.']}
-          visual="뒤 화면을 어둡게 해서 대화상자에 눈이 가게 합니다."
+          todo={['처리 중에는 busy를 넘겨 닫히지 않게 합니다.', '다이얼로그 안 입력 필드가 있으면 첫 칸이 포커스를 받도록 순서를 맞춥니다.']}
+          visual="뒤 화면을 어둡게 해서 다이얼로그에 눈이 가게 합니다."
         />
       </Section>
 
@@ -1131,8 +1131,8 @@ export function DialogPage() {
           rows={[
             ['open, onCancel', 'boolean, () => void', '', '열려 있는지, 닫을 때 부르는 함수'],
             ['title', 'string', '', '액션 이름'],
-            ['children', 'ReactNode', '', '본문. 확인 대화상자는 설명, 입력 대화상자는 입력 항목'],
-            ['cancelLabel', 'string', '취소', '확인 대화상자의 취소 버튼 라벨'],
+            ['children', 'ReactNode', '', '본문. 확인 다이얼로그는 설명, 입력 다이얼로그는 입력 항목'],
+            ['cancelLabel', 'string', '취소', '확인 다이얼로그의 취소 버튼 라벨'],
             ['confirmLabel / submitLabel', 'string', '', 'Primary 버튼 라벨. 제목과 같은 동사'],
             ['busy', 'boolean', 'false', '처리 중. 버튼과 닫기를 막음'],
             ['onConfirm / onSubmit', '() => void', '', 'ConfirmDialog는 확인, FormDialog는 입력 제출'],
@@ -1143,8 +1143,8 @@ export function DialogPage() {
       <Section title="관련 컴포넌트">
         <Related
           items={[
-            { to: '/patterns/feedback', label: '알림 선택', text: '대화상자, 토스트, 배너 중 무엇을 쓸지' },
-            { to: '/components/toast', label: '토스트', text: '대화상자로 한 액션의 결과' },
+            { to: '/patterns/feedback', label: '알림 선택', text: '다이얼로그, 토스트, 배너 중 무엇을 쓸지' },
+            { to: '/components/toast', label: '토스트', text: '다이얼로그로 한 액션의 결과' },
           ]}
         />
       </Section>
