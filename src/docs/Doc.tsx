@@ -72,10 +72,11 @@ export function Specimen({ label, children, className }: { label: ReactNode; chi
 }
 
 // 규칙 표. 첫 행은 열 이름
-export function RuleTable({ head, rows, className }: { head: ReactNode[]; rows: ReactNode[][]; className?: string }) {
+// wide: 열이 많아 좁은 화면에서 칸이 너무 좁아지는 표. 화면보다 좁으면 표 안에서 옆으로 밀어 본다
+export function RuleTable({ head, rows, className, wide }: { head: ReactNode[]; rows: ReactNode[][]; className?: string; wide?: boolean }) {
   return (
     <div className={cn('overflow-x-auto', className)}>
-      <table className="w-full border-collapse text-left text-body">
+      <table className={cn('w-full border-collapse text-left text-body', wide && 'min-w-xl')}>
         <thead>
           <tr>
             {head.map((h, i) => (
@@ -217,6 +218,7 @@ export function A11y({ keyboard, reader, visual, todo }: { keyboard?: ReactNode;
 export function Props({ rows }: { rows: [string, string, string, ReactNode][] }) {
   return (
     <RuleTable
+      wide
       head={['속성', '타입', '기본값', '설명']}
       rows={rows.map(([name, type, def, desc]) => [<Code key="n">{name}</Code>, <span key="t" className="doc-mono text-caption">{type}</span>, def ? <span key="d" className="whitespace-nowrap"><Code>{def}</Code></span> : '–', desc])}
     />
