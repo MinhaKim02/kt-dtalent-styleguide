@@ -1496,7 +1496,7 @@ export function NavigationPage() {
   return (
     <DocPage group={G} title="페이지 제목과 메뉴" source={['components/ui/PageTitle.tsx', 'components/brand/BrandLockup.tsx', 'components/brand/Dinjae.tsx', 'components/ui/MetaList.tsx', 'app/layouts/ManagerLayout.tsx']} lead="페이지 제목과 메뉴는 모든 화면 위쪽에 같은 자리로 놓입니다. 담당자와 장학생 모두 검정 상단 바를 쓰고, 담당자는 상단 바 가운데에 메뉴를 둡니다.">
       <Section title="로고와 디인재 캐릭터">
-        <Preview surface>
+        <Preview surface className="overflow-x-auto">
           <div className="flex flex-wrap items-end gap-10">
             <BrandLockup />
             <Specimen label="고개 내밀기">
