@@ -3,6 +3,12 @@ export type Change = { date: string; title: string; items: string[]; pr?: number
 
 export const changes: Change[] = [
   {
+    date: '2027-01-01',
+    pr: 5,
+    title: "Do/Don't 형식과 줄바꿈",
+    items: ["Do/Don't를 예시 화면, 색 막대, 라벨과 이유 형식으로", '제목과 큰 설명 문장의 줄 길이를 고르게, 본문은 마지막 줄에 한 단어만 남지 않게', '좁은 화면에서 Props 표는 표 안에서 옆으로 밀어 봄'],
+  },
+  {
     date: '2026-12-31',
     pr: 4,
     title: '컴포넌트 문서 형식 통일',
