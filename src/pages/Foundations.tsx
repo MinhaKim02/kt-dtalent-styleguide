@@ -12,8 +12,8 @@ const G = '기본 요소'
 /* ───────── 색 ───────── */
 
 const colorGroups: { title: string; note?: string; match: (n: string) => boolean }[] = [
-  { title: '회색 단계', note: '모든 글자, 면, 선은 색감 없는 회색 단계에서 고릅니다. 화면 코드에서는 아래 역할 이름을 씁니다.', match: (n) => n.startsWith('gray-') },
-  { title: '글자', match: (n) => n.startsWith('ink') },
+  { title: '회색 단계', note: '모든 텍스트, 면, 선은 색감 없는 회색 단계에서 고릅니다. 화면 코드에서는 아래 역할 이름을 씁니다.', match: (n) => n.startsWith('gray-') },
+  { title: '텍스트', match: (n) => n.startsWith('ink') },
   { title: '면', match: (n) => ['canvas', 'surface', 'surface-hover', 'surface-sunken'].includes(n) },
   { title: '조작', match: (n) => n.startsWith('control-') || n.startsWith('action') || n === 'on-action' || n === 'focus' },
   { title: '선', match: (n) => n.startsWith('line') },
@@ -50,7 +50,7 @@ function Swatch({ t }: { t: Token }) {
         <p className="text-caption whitespace-pre-wrap text-ink-3 tabular-nums">
           {alias ? `${alias}  ` : ''}
           {value}
-          {ratio && `   흰 바탕 ${ratio.toFixed(1)}:1`}
+          {ratio && `   흰 배경 ${ratio.toFixed(1)}:1`}
         </p>
         <p className="mt-1 text-caption text-ink-2">{usage(t)}</p>
       </div>
@@ -70,14 +70,14 @@ export function ColorPage() {
   const all = tokens.color.tokens
   const get = (n: string) => all.find((c) => c.name === n)
   return (
-    <DocPage group={G} title="색" lead="흑백이 일을 하고, 초록과 레드는 브랜드 표시에만 씁니다. 글자, 버튼, 선은 회색 단계로만 만들고, 새싹 초록은 디인재 캐릭터와 첫 화면 배경에, KT 레드는 로고 안에만 둡니다. 견본을 누르면 값이 복사돼요.">
+    <DocPage group={G} title="색" lead="흑백이 일을 하고, 초록과 레드는 브랜드 표시에만 씁니다. 텍스트, 버튼, 선은 회색 단계로만 만들고, 새싹 초록은 디인재 캐릭터와 첫 화면 배경에, KT 레드는 로고 안에만 둡니다. 견본을 누르면 값이 복사돼요.">
       <Section title="원칙">
         <Rules
           items={[
             '회색은 따뜻하거나 푸른 기운이 없는 순수 무채색입니다. KT 레드와 검정이 가장 깨끗하게 보입니다.',
             '화면 코드에서는 gray-900 같은 단계 이름 대신 ink, surface처럼 역할 이름을 씁니다.',
-            '읽어야 하는 글자는 흰 바탕에서 4.5:1 이상, 입력칸 테두리와 상태 점은 3:1 이상입니다.',
-            '상태 색은 손댈 일이 있는 상태에만 바탕을 깔고, 끝났거나 평범한 상태는 회색 바탕에 색 점만 둡니다.',
+            '읽어야 하는 텍스트는 흰 배경에서 4.5:1 이상, 입력 필드 테두리와 상태 점은 3:1 이상입니다.',
+            '상태 색은 손댈 일이 있는 상태에만 배경을 깔고, 끝났거나 평범한 상태는 회색 배경에 색 점만 둡니다.',
           ]}
         />
       </Section>
@@ -95,7 +95,7 @@ export function ColorPage() {
 
       <Section title="상태 색">
         <Text>
-          상태 색은 글자, 바탕, 점이 한 벌입니다. 다섯 벌 모두 밝기와 채도를 같게 맞춰 한 가족처럼 보이게 했습니다. 글자는 바탕 위에서 6:1 안팎입니다.
+          상태 색은 글자, 배경, 점이 한 벌입니다. 다섯 벌 모두 밝기와 채도를 같게 맞춰 한 가족처럼 보이게 했습니다. 글자는 배경 위에서 6:1 안팎입니다.
         </Text>
         <div className="grid gap-4 md:grid-cols-2">
           {statusFamilies.map((f) => {
@@ -133,34 +133,34 @@ export function ColorPage() {
           yes={[
             'KT 로고: 재단이 준 원본 그림 그대로(레드는 그림 안에 있습니다)',
             <>디인재 캐릭터와 첫 화면 배경: <Code>sprout</Code>, <Code>mint</Code>, <Code>mint-line</Code></>,
-            <>초록 글자가 꼭 필요할 때(강조 숫자): 흰 바탕에서 5.5:1인 <Code>sprout-text</Code></>,
+            <>초록 텍스트가 꼭 필요할 때(강조 숫자): 흰 배경에서 5.5:1인 <Code>sprout-text</Code></>,
             <>필수 표시 별표(*): <Code>kt-red-text</Code></>,
           ]}
-          no={['버튼, 배지, 카드 바탕', '페이지 제목 앞', <>글자에 <Code>sprout</Code> 쓰기(흰 바탕에서 2.9:1이라 읽기 어렵습니다)</>, <>오류와 경고: <Code>danger-*</Code>를 씁니다</>]}
+          no={['버튼, 배지, 카드 배경', '페이지 제목 앞', <>텍스트에 <Code>sprout</Code> 쓰기(흰 배경에서 2.9:1이라 읽기 어렵습니다)</>, <>오류와 경고: <Code>danger-*</Code>를 씁니다</>]}
         />
       </Section>
     </DocPage>
   )
 }
 
-/* ───────── 글자 ───────── */
+/* ───────── 타이포그래피 ───────── */
 
 export function TypographyPage() {
   return (
-    <DocPage group={G} title="글자" lead="본문은 Pretendard, 제목과 큰 숫자는 Wanted Sans, 상단 바와 로그인 제목만 KT 서체를 씁니다. 글자는 작게, 여백은 넓게 두고 위계는 크기보다 굵기와 색으로 만듭니다.">
+    <DocPage group={G} title="타이포그래피" lead="본문은 Pretendard, 제목과 큰 숫자는 Wanted Sans, 상단 바와 로그인 제목만 KT 서체를 씁니다. 글자는 작게, 여백은 넓게 두고 위계는 크기보다 굵기와 색으로 만듭니다.">
       <Section title="서체">
         <RuleTable
           head={['서체', '토큰', '쓰는 곳']}
           rows={[
-            ['Pretendard', <Code key="a">sans</Code>, '본문, 라벨, 버튼, 표, 입력칸'],
+            ['Pretendard', <Code key="a">sans</Code>, '본문, 라벨, 버튼, 표, 입력 필드'],
             ['Wanted Sans', <Code key="b">display</Code>, '페이지 제목, 큰 숫자(굵기 600)'],
-            ['KT 서체', <Code key="c">brand</Code>, '상단 바 글자(Light), 로그인 제목(Medium)'],
+            ['KT 서체', <Code key="c">brand</Code>, '상단 바 텍스트(Light), 로그인 제목(Medium)'],
           ]}
         />
         <Text>KT 서체 파일은 재단 자료라 공개 레포에 없습니다. 이 사이트에는 파일이 없어서 같은 굵기의 Pretendard로 보입니다. 실제 서비스에서는 배포 서버의 파일을 씁니다.</Text>
       </Section>
 
-      <Section title="글자 스타일">
+      <Section title="텍스트 스타일">
         <Text>
           화면 코드에서는 <Code>text-이름</Code> 하나로 크기, 줄 간격, 굵기, 자간을 함께 씁니다.
         </Text>
@@ -189,22 +189,22 @@ export function TypographyPage() {
         <Rules
           items={[
             '본문은 14px. 세 줄 넘게 이어지는 안내문은 줄 간격이 넓은 body-long을 씁니다.',
-            '휴대폰의 입력칸 글자는 16px(input-touch)입니다. 16px보다 작으면 iOS Safari가 칸을 누를 때 화면을 확대합니다. 마우스를 쓰는 기기에서만 14px로 돌아갑니다.',
+            '휴대폰의 입력 필드 텍스트는 16px(input-touch)입니다. 16px보다 작으면 iOS Safari가 칸을 누를 때 화면을 확대합니다. 마우스를 쓰는 기기에서만 14px로 돌아갑니다.',
             '제목은 자간을 좁혀 단단하게, 본문은 그대로 둡니다.',
             '숫자가 세로로 줄을 맞춰야 하는 표와 현황에는 tabular-nums(고정폭 숫자)를 씁니다.',
-            '읽어야 하는 글자에 ink-3보다 연한 색을 쓰지 않습니다. 비활성 글자만 예외입니다.',
+            '읽어야 하는 텍스트에 ink-3보다 연한 색을 쓰지 않습니다. 비활성 텍스트만 예외입니다.',
             '한글은 낱말 중간에서 줄을 바꾸지 않습니다(word-break: keep-all).',
           ]}
         />
       </Section>
 
-      <Section title="글자 색">
+      <Section title="텍스트 색">
         <Preview surface>
           <div className="flex flex-col gap-3">
             <p className="text-body-strong text-ink">ink: 본문과 제목</p>
-            <p className="text-body text-ink-2">ink-2: 보조 글자, 표 머리글</p>
+            <p className="text-body text-ink-2">ink-2: 보조 텍스트, 테이블 헤더</p>
             <p className="text-body text-ink-3">ink-3: 날짜, 도움말</p>
-            <p className="text-body text-ink-disabled">ink-disabled: 비활성 글자</p>
+            <p className="text-body text-ink-disabled">ink-disabled: 비활성 텍스트</p>
           </div>
         </Preview>
       </Section>
@@ -253,20 +253,20 @@ export function LayoutPage() {
             <span className="text-title-2">성적 정보</span>
             <Gap px="16" label="카드 제목과 내용" />
             <span className="text-label">학기 평점</span>
-            <Gap px="8" label="라벨과 입력칸" />
+            <Gap px="8" label="라벨과 입력 필드" />
             <span className="h-control-h rounded-md ring-1 ring-line-input" />
             <Gap px="24" label="입력 항목끼리" />
             <span className="text-label">취득 학점</span>
-            <Gap px="8" label="라벨과 입력칸" />
+            <Gap px="8" label="라벨과 입력 필드" />
             <span className="h-control-h rounded-md ring-1 ring-line-input" />
           </div>
         </Preview>
-        <p className="m-0 text-caption text-ink-3 xl:hidden">노란 띠: 카드 제목과 내용 16px, 라벨과 입력칸 8px, 입력 항목끼리 24px</p>
+        <p className="m-0 text-caption text-ink-3 xl:hidden">노란 띠: 카드 제목과 내용 16px, 라벨과 입력 필드 8px, 입력 항목끼리 24px</p>
         <RuleTable
           head={['관계', '간격', '예']}
           rows={[
-            ['한 덩어리 안', '4px', '아이콘과 글자, 점과 배지 글자'],
-            ['짝을 이루는 요소', '8px', '라벨과 입력칸, 입력칸과 도움말, 버튼과 버튼'],
+            ['한 덩어리 안', '4px', '아이콘과 텍스트, 점과 배지 텍스트'],
+            ['짝을 이루는 요소', '8px', '라벨과 입력 필드, 입력 필드와 도움말, 버튼과 버튼'],
             ['입력 항목끼리', '24px', '폼 안의 칸 사이'],
             ['카드 제목과 내용', '16px', '카드 제목과 첫 칸'],
             ['카드끼리', '16px', '현황 숫자 카드. 구역이 다른 카드는 24px'],
@@ -283,10 +283,10 @@ export function LayoutPage() {
           head={['대상', '정렬']}
           rows={[
             ['제목, 본문, 라벨, 도움말', '왼쪽'],
-            ['페이지 제목 줄', '제목 왼쪽, 페이지 행동 버튼 오른쪽, 세로 가운데'],
-            ['표의 글자 열과 상태 배지', '왼쪽'],
+            ['페이지 제목 줄', '제목 왼쪽, 페이지 액션 버튼 오른쪽, 세로 가운데'],
+            ['표의 텍스트 열과 상태 배지', '왼쪽'],
             ['표의 숫자 열과 날짜 열', '오른쪽, 고정폭 숫자. 열 이름도 같은 쪽'],
-            ['대화상자와 카드 아래 버튼', '오른쪽. 보조 왼쪽, 주요 오른쪽'],
+            ['다이얼로그와 카드 아래 버튼', '오른쪽. Secondary 왼쪽, Primary 오른쪽'],
             ['휴대폰 제출 폼 끝 버튼', '두 버튼이 반씩 나눠 전체 폭. 화면에 고정하지 않음'],
             ['빈 화면 문구, 첫 화면', '가운데. 가운데 정렬은 이 두 곳뿐'],
           ]}
@@ -353,7 +353,7 @@ export function LayoutPage() {
           items={[
             '폼과 상세는 본문 가운데에 둡니다.',
             '상세 화면은 왼쪽에 기본 정보나 수정 폼, 오른쪽(detail-side-w)에 상태와 로그인처럼 짧은 정보를 둡니다. 1024px보다 좁으면 한 칸으로 쌓습니다.',
-            '폼의 입력칸은 폼 폭을 가득 채우고 한 줄에 한 칸입니다.',
+            '폼의 입력 필드는 폼 폭을 가득 채우고 한 줄에 한 칸입니다.',
           ]}
         />
       </Section>
@@ -363,7 +363,7 @@ export function LayoutPage() {
           head={['구간', '폭', '바뀌는 것']}
           rows={[
             ['휴대폰', '767px 이하', '한 칸으로 쌓음. 좌우 여백 20px. 표는 두 줄 행으로'],
-            ['태블릿', '768px 이상', '표 머리 행이 보임. 담당자 메뉴가 상단 바 가운데에 나옴(그보다 좁으면 상단 바의 메뉴 버튼으로 왼쪽에서 엶). 입력칸 글자는 마우스 기기에서만 14px'],
+            ['태블릿', '768px 이상', '테이블 헤더 행이 보임. 담당자 메뉴가 상단 바 가운데에 나옴(그보다 좁으면 상단 바의 메뉴 버튼으로 왼쪽에서 엶). 입력 필드 텍스트는 마우스 기기에서만 14px'],
             ['PC', '1024px 이상', '상세 화면이 두 칸이 됨. 로그인 화면은 제목 칸과 카드가 나란히 놓임'],
             ['넓은 PC', '1280px 이상', '표에 기수와 학교 열이 따로 생김(좁으면 이름 아래)'],
           ]}
@@ -393,7 +393,7 @@ export function SurfacePage() {
           </div>
         </Preview>
         <RuleTable head={['토큰', '값', '쓰는 곳']} rows={tokens.radius.tokens.map((t) => [<Code key={t.name}>{t.name}</Code>, t.value, usage(t)])} />
-        <Text>카드 안에 둥근 요소를 넣을 때는 바깥 모서리가 안쪽 모서리보다 커야 합니다. 12px 카드 안의 버튼과 입력칸은 8px입니다.</Text>
+        <Text>카드 안에 둥근 요소를 넣을 때는 바깥 모서리가 안쪽 모서리보다 커야 합니다. 12px 카드 안의 버튼과 입력 필드는 8px입니다.</Text>
       </Section>
 
       <Section title="그림자">
@@ -413,15 +413,15 @@ export function SurfacePage() {
         <RuleTable
           head={['단계', '무엇', '표현', '쌓임 순서']}
           rows={[
-            ['바닥', '페이지', 'canvas 바탕', '0'],
+            ['바닥', '페이지', 'canvas 배경', '0'],
             ['카드', '카드, 표', 'surface 흰 면 + line 선 1px. 그림자 없음', '0'],
             ['고정', '상단 바', 'header 검정, 높이 40px', <Code key="z1">z-sticky</Code>],
             ['펼침', '메뉴, 선택 목록', 'shadow-2', <Code key="z2">z-popover</Code>],
-            ['대화상자', '확인 창, 입력 창', 'shadow-3 + 뒤 배경 scrim', <Code key="z3">z-dialog</Code>],
+            ['다이얼로그', '확인 창, 입력 창', 'shadow-3 + 뒤 배경 scrim', <Code key="z3">z-dialog</Code>],
             ['알림', '토스트', 'shadow-2', <Code key="z4">z-toast</Code>],
           ]}
         />
-        <Rules items={['카드 안에 바탕색 상자를 또 넣지 않습니다. 카드 안에서 묶음을 나눌 때는 연한 구분선과 여백만 씁니다.', '왼쪽 굵은 테두리 카드와 이모지는 쓰지 않습니다.', '로그인 전 화면의 카드만 예외로 radius-xl과 shadow-float를 씁니다.']} />
+        <Rules items={['카드 안에 배경색 상자를 또 넣지 않습니다. 카드 안에서 묶음을 나눌 때는 연한 구분선과 여백만 씁니다.', '왼쪽 굵은 테두리 카드와 이모지는 쓰지 않습니다.', '로그인 전 화면의 카드만 예외로 radius-xl과 shadow-float를 씁니다.']} />
       </Section>
     </DocPage>
   )
@@ -436,13 +436,13 @@ export function InteractionPage() {
         <RuleTable
           head={['상태', '모양']}
           rows={[
-            ['hover', '바탕이 한 단계 진해집니다. 흰 바탕은 surface-hover, 보조 버튼은 control-tonal-hover, 주요 버튼은 action-hover'],
-            ['누름', '한 단계 더 진해지고, 버튼은 누르는 동안 97%로 작아집니다'],
-            ['포커스', '키보드로 옮겼을 때만 검정 2px 테두리. 버튼은 바깥에 2px 띄우고, 입력칸은 테두리 자리에 겹칩니다'],
-            ['선택', '상단 바 메뉴는 둥근 옅은 바탕이 고른 항목으로 미끄러져 옮겨 가고, 필터 칩은 검정 바탕에 흰 글자'],
-            ['비활성', '회색 바탕(gray-150)과 회색 글자(ink-disabled). 흐리게(opacity) 만들지 않습니다'],
-            ['오류', '입력칸 테두리 danger-line과 칸 아래 오류 문구'],
-            ['처리 중', '버튼을 비활성으로 바꾸고 글자를 "제출하는 중"처럼 바꿉니다'],
+            ['hover', '배경이 한 단계 진해집니다. 흰 배경은 surface-hover, Secondary 버튼은 control-tonal-hover, Primary 버튼은 action-hover'],
+            ['pressed', '한 단계 더 진해지고, 버튼은 누르는 동안 97%로 작아집니다'],
+            ['focus', '키보드로 옮겼을 때만 검정 2px 테두리. 버튼은 바깥에 2px 띄우고, 입력 필드는 테두리 자리에 겹칩니다'],
+            ['selected', '상단 바 메뉴는 둥근 옅은 배경이 선택한 항목으로 미끄러져 옮겨 가고, 필터 칩은 검정 배경에 흰 텍스트'],
+            ['disabled', '회색 배경(gray-150)과 회색 텍스트(ink-disabled). 흐리게(opacity) 만들지 않습니다'],
+            ['error', '입력 필드 테두리 danger-line과 칸 아래 오류 문구'],
+            ['loading', '버튼에 도는 표시를 붙이고 라벨을 "제출하는 중"처럼 바꿉니다. 색은 그대로 둡니다'],
           ]}
         />
       </Section>
@@ -452,9 +452,10 @@ export function InteractionPage() {
             <Button variant="primary">제출하기</Button>
             <Button>임시 저장</Button>
             <Button variant="ghost">내보내기</Button>
-            <Button variant="primary" disabled>
+            <Button variant="primary" busy>
               제출하는 중
             </Button>
+            <Button disabled>임시 저장</Button>
           </div>
         </Preview>
       </Section>
@@ -470,22 +471,22 @@ export function IconsPage() {
   const [q, setQ] = useState('')
   const list = icons.filter(([n]) => n.toLowerCase().includes(q.trim().toLowerCase()))
   return (
-    <DocPage group={G} title="아이콘" lead="Lucide 한 벌의 선 아이콘만 씁니다. 아이콘은 글자를 돕는 표시라 혼자서 뜻을 전하지 않고 항상 글자와 함께 씁니다.">
+    <DocPage group={G} title="아이콘" lead="Lucide 한 벌의 선 아이콘만 씁니다. 아이콘은 텍스트를 돕는 표시라 혼자서 뜻을 전하지 않고 항상 텍스트와 함께 씁니다.">
       <Section title="크기와 굵기">
         <RuleTable
           head={['크기', '선 굵기', '쓰는 곳']}
           rows={[
-            ['16px', '2', '배지, 태그, 표 안 작은 버튼, 13~14px 글자 옆'],
-            ['20px', '1.75', '기본. 버튼, 메뉴, 입력칸, 배너'],
-            ['24px', '1.75', '빈 화면, 대화상자 제목 옆'],
+            ['16px', '2', '배지, 태그, 표 안 작은 버튼, 13~14px 텍스트 옆'],
+            ['20px', '1.75', '기본. 버튼, 메뉴, 입력 필드, 배너'],
+            ['24px', '1.75', '빈 화면, 다이얼로그 제목 옆'],
           ]}
         />
         <Rules
           items={[
-            '색은 옆 글자 색을 그대로 따릅니다. 아이콘에 따로 색을 칠하지 않습니다.',
-            '글자 왼쪽에 세로 가운데로 맞춥니다. "다음"처럼 이동하는 버튼만 오른쪽에 화살표를 둡니다.',
-            '아이콘만 있는 버튼은 화면 낭독기가 읽을 이름(aria-label)을 꼭 붙입니다.',
-            '상태 배지에는 아이콘을 넣지 않습니다. 점과 글자로 충분합니다.',
+            '색은 옆 텍스트 색을 그대로 따릅니다. 아이콘에 따로 색을 칠하지 않습니다.',
+            '텍스트 왼쪽에 세로 가운데로 맞춥니다. "다음"처럼 이동하는 버튼만 오른쪽에 화살표를 둡니다.',
+            '아이콘만 있는 버튼은 스크린 리더가 읽을 이름(aria-label)을 꼭 붙입니다.',
+            '상태 배지에는 아이콘을 넣지 않습니다. 점과 텍스트로 충분합니다.',
             '같은 뜻에는 같은 아이콘을 씁니다.',
           ]}
         />
@@ -526,7 +527,7 @@ export function IconsPage() {
 const demos = [
   { name: '담당자 화면 전환', cls: 'animate-page-in', note: '4px 아래에서 떠오름' },
   { name: '장학생 화면 전환', cls: 'animate-page-in-expressive', note: '12px 아래에서 떠오름' },
-  { name: '대화상자', cls: 'animate-dialog-in', note: '96%에서 커지며 나타남' },
+  { name: '다이얼로그', cls: 'animate-dialog-in', note: '96%에서 커지며 나타남' },
   { name: '토스트', cls: 'animate-toast-in', note: '8px 아래에서 올라옴' },
   { name: '메뉴, 선택 목록', cls: 'animate-pop-down', note: '버튼 쪽에서 4px 미끄러져 나옴' },
   { name: '목록 새 결과', cls: 'animate-list-in', note: '흐린 상태에서 또렷해지며 살짝 올라옴' },
@@ -573,7 +574,7 @@ export function MotionPage() {
           items={[
             'transform과 opacity만 움직입니다. 폭, 높이, 위치는 움직이지 않습니다.',
             '들어올 때만 움직이고, 사라질 때는 짧게(100ms) 사라집니다.',
-            '자주 하는 조작(행 hover, 칩 누름, 정렬, 페이지 넘김)에는 색 변화 말고 움직임을 넣지 않습니다.',
+            '자주 하는 조작(행 hover, 칩 누르기, 정렬, 페이지 넘김)에는 색 변화 말고 움직임을 넣지 않습니다.',
             '불러오는 중 표시는 0.3초 뒤에 나타납니다. 빠른 응답에서는 아예 보이지 않습니다.',
             '동작 줄이기 설정이면 움직임을 끄되, 불러오는 중 표시의 0.3초 지연은 남깁니다.',
             '첫 화면의 브랜드 그래픽은 예외로, 천천히 계속 흐릅니다.',
