@@ -40,7 +40,12 @@ const G = '컴포넌트'
 
 export function ButtonPage() {
   return (
-    <DocPage group={G} title="버튼" source={['components/ui/Button.tsx', 'components/ui/buttonClass.ts']} lead="버튼은 제출, 저장처럼 무언가를 할 때 누릅니다. Primary, Secondary, Ghost 세 종류에 높이는 네 가지입니다.">
+    <DocPage
+      group={G}
+      title="버튼"
+      source={['components/ui/Button.tsx', 'components/ui/buttonClass.ts']}
+      lead="버튼은 제출, 저장처럼 무언가를 할 때 누릅니다. Primary, Secondary, Ghost 세 종류에 높이는 네 가지입니다."
+    >
       <Preview>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">제출하기</Button>
@@ -59,9 +64,15 @@ export function ButtonPage() {
         <UseWhen
           yes={['제출, 저장, 보내기, 확인 완료처럼 무언가를 할 때', '폼과 다이얼로그의 끝', '목록 위의 보조 액션: 내보내기, 고르기 해제']}
           no={[
-            <>다른 화면으로 옮기기만 할 때. 링크나 행 전체 링크를 씁니다(<Link to="/components/table">데이터 테이블</Link>)</>,
-            <>같은 일을 하는 방법이 여러 개일 때. <Link to="/components/menu-button">메뉴 버튼</Link>으로 묶습니다</>,
-            <>목록을 상태별로 나눌 때. <Link to="/components/filter-chips">필터 칩</Link>을 씁니다</>,
+            <>
+              다른 화면으로 옮기기만 할 때. 링크나 행 전체 링크를 씁니다(<Link to="/components/table">데이터 테이블</Link>)
+            </>,
+            <>
+              같은 일을 하는 방법이 여러 개일 때. <Link to="/components/menu-button">메뉴 버튼</Link>으로 묶습니다
+            </>,
+            <>
+              목록을 상태별로 나눌 때. <Link to="/components/filter-chips">필터 칩</Link>을 씁니다
+            </>,
           ]}
         />
       </Section>
@@ -168,6 +179,7 @@ export function ButtonPage() {
         <div className="flex flex-col gap-10">
           <DoDont
             rule="Primary 버튼은 화면에 하나"
+            noWhy="어느 버튼이 중요한지 알 수 없습니다."
             yes={
               <>
                 <Button>임시 저장</Button>
@@ -182,7 +194,8 @@ export function ButtonPage() {
             }
           />
           <DoDont
-            rule="글자는 무엇을 하는지 동사로"
+            rule="라벨은 무엇을 하는지 동사로"
+            noWhy="버튼만 보고는 누르면 무슨 일이 생기는지 알 수 없습니다."
             yes={
               <>
                 <Button>취소</Button>
@@ -197,11 +210,22 @@ export function ButtonPage() {
             }
           />
         </div>
-        <Rules items={['다이얼로그와 폼 끝은 Secondary 왼쪽, Primary 오른쪽입니다.', 'KT 레드 버튼은 쓰지 않습니다. 레드는 로고에만 씁니다.', '점선 테두리는 파일 첨부 자리에만 씁니다.']} />
+        <Rules
+          items={[
+            '다이얼로그와 폼 끝은 Secondary 왼쪽, Primary 오른쪽입니다.',
+            'KT 레드 버튼은 쓰지 않습니다. 레드는 로고에만 씁니다.',
+            '점선 테두리는 파일 첨부 자리에만 씁니다.',
+          ]}
+        />
       </Section>
 
       <Section title="적용 화면">
-        <UsedIn items={[{ src: 'mhome.webp', alt: '담당자 홈의 검토 시작 버튼', caption: '담당자 홈의 검토 시작' }, { src: 'review.webp', alt: '검토 화면 위 막대의 보완 요청과 확인 완료 버튼', caption: '검토 화면' }]} />
+        <UsedIn
+          items={[
+            { src: 'mhome.webp', alt: '담당자 홈의 검토 시작 버튼', caption: '담당자 홈의 검토 시작' },
+            { src: 'review.webp', alt: '검토 화면 위 막대의 보완 요청과 확인 완료 버튼', caption: '검토 화면' },
+          ]}
+        />
       </Section>
 
       <Section title="접근성">
@@ -269,10 +293,18 @@ export function MenuButtonPage() {
 
       <Section title="사용 시점">
         <UseWhen
-          yes={['같은 일을 하는 방법이 여러 개일 때: 장학생 등록(한 명 / 엑셀로 여러 명)', '자주 쓰지 않는 만들기 액션', '한 행에 작업이 여러 개라 버튼을 늘어놓기 어려울 때: 요청 상태 바꾸기']}
+          yes={[
+            '같은 일을 하는 방법이 여러 개일 때: 장학생 등록(한 명 / 엑셀로 여러 명)',
+            '자주 쓰지 않는 만들기 액션',
+            '한 행에 작업이 여러 개라 버튼을 늘어놓기 어려울 때: 요청 상태 바꾸기',
+          ]}
           no={[
-            <>화면의 결정 하나(제출하기 등). <Link to="/components/button">Primary 버튼</Link>으로 둡니다</>,
-            <>목록 필터. <Link to="/components/filter-chips">필터 칩</Link>을 씁니다</>,
+            <>
+              화면의 결정 하나(제출하기 등). <Link to="/components/button">Primary 버튼</Link>으로 둡니다
+            </>,
+            <>
+              목록 필터. <Link to="/components/filter-chips">필터 칩</Link>을 씁니다
+            </>,
             '항목이 하나뿐일 때. 그 항목을 버튼으로 둡니다',
           ]}
         />
@@ -313,7 +345,9 @@ export function MenuButtonPage() {
       </Section>
 
       <Section title="사용 가이드">
-        <Rules items={['항목은 이름과 설명 한 줄입니다.', '화면 아래에 있는 버튼은 위로 펼칩니다.', '항목은 많아도 5개까지 둡니다. 그보다 많으면 화면을 나눕니다.']} />
+        <Rules
+          items={['항목은 이름과 설명 한 줄입니다.', '화면 아래에 있는 버튼은 위로 펼칩니다.', '항목은 많아도 5개까지 둡니다. 그보다 많으면 화면을 나눕니다.']}
+        />
       </Section>
 
       <Section title="접근성">
@@ -357,13 +391,22 @@ export function MenuButtonPage() {
 
 export function BadgePage() {
   return (
-    <DocPage group={G} title="상태 배지와 태그" source={['components/ui/StatusBadge.tsx', 'components/ui/ScholarStatusBadge.tsx', 'components/ui/RequestStatusBadge.tsx', 'components/ui/Tag.tsx']} lead="상태 배지는 점과 글자로 지금 상태를 알립니다. 태그는 상태와 따로 붙는 짧은 표시입니다.">
+    <DocPage
+      group={G}
+      title="상태 배지와 태그"
+      source={['components/ui/StatusBadge.tsx', 'components/ui/ScholarStatusBadge.tsx', 'components/ui/RequestStatusBadge.tsx', 'components/ui/Tag.tsx']}
+      lead="상태 배지는 점과 글자로 지금 상태를 알립니다. 태그는 상태와 따로 붙는 짧은 표시입니다."
+    >
       <Section title="사용 시점">
         <UseWhen
           yes={['제출, 장학생, 요청처럼 정해진 상태값을 보여 줄 때', '상태와 따로 알아야 하는 사실: 마감까지 남은 날, 서류와 다름, 마감 후 제출(태그)']}
           no={[
-            <>눌러서 필터하는 용도. <Link to="/components/filter-chips">필터 칩</Link>을 씁니다</>,
-            <>목록 행의 보조 표시가 여러 개일 때. <Link to="/components/table">비고 열</Link>에 아이콘과 작은 텍스트로 둡니다</>,
+            <>
+              눌러서 필터하는 용도. <Link to="/components/filter-chips">필터 칩</Link>을 씁니다
+            </>,
+            <>
+              목록 행의 보조 표시가 여러 개일 때. <Link to="/components/table">비고 열</Link>에 아이콘과 작은 텍스트로 둡니다
+            </>,
             '긴 설명. 배지는 두 글자에서 네 글자 이름만 넣습니다',
           ]}
         />
@@ -404,7 +447,13 @@ export function BadgePage() {
           rows={[
             ['미제출', <Code key="1">NOT_SUBMITTED</Code>, '장학생'],
             ['작성 중', <Code key="2">DRAFT</Code>, '장학생'],
-            ['검토 대기', <><Code>SUBMITTED</Code> <Code>RESUBMITTED</Code></>, '담당자'],
+            [
+              '검토 대기',
+              <>
+                <Code>SUBMITTED</Code> <Code>RESUBMITTED</Code>
+              </>,
+              '담당자',
+            ],
             ['보완 필요', <Code key="4">REVISION_REQUIRED</Code>, '장학생'],
             ['확인 완료', <Code key="5">CONFIRMED</Code>, '없음'],
           ]}
@@ -474,7 +523,12 @@ export function BadgePage() {
       </Section>
 
       <Section title="적용 화면">
-        <UsedIn items={[{ src: 'msubs.webp', alt: '제출 현황 목록. 상태 열에 배지', caption: '제출 현황 상태 열' }, { src: 'm_tasks.webp', alt: '휴대폰 내 할 일. 카드마다 상태 배지와 마감 지남 태그', caption: '내 할 일 카드', phone: true }]} />
+        <UsedIn
+          items={[
+            { src: 'msubs.webp', alt: '제출 현황 목록. 상태 열에 배지', caption: '제출 현황 상태 열' },
+            { src: 'm_tasks.webp', alt: '휴대폰 내 할 일. 카드마다 상태 배지와 마감 지남 태그', caption: '내 할 일 카드', phone: true },
+          ]}
+        />
       </Section>
 
       <Section title="접근성">
@@ -512,14 +566,32 @@ export function FieldPage() {
   const [gpa, setGpa] = useState('4.7')
   const tooBig = Number(gpa) > 4.5
   return (
-    <DocPage group={G} title="입력 항목" source={['components/form/LabeledField.tsx', 'components/form/fieldClass.ts', 'components/form/FormError.tsx']} lead="입력 항목은 라벨, 입력 필드, 도움말이나 오류 문구를 한 묶음으로 보여 줍니다.">
+    <DocPage
+      group={G}
+      title="입력 항목"
+      source={['components/form/LabeledField.tsx', 'components/form/fieldClass.ts', 'components/form/FormError.tsx']}
+      lead="입력 항목은 라벨, 입력 필드, 도움말이나 오류 문구를 한 묶음으로 보여 줍니다."
+    >
       <Preview surface>
         <div className="flex max-w-md flex-col gap-6">
           <LabeledField label="학기 평점" required hint="예: 3.85">
             {(p) => <input {...p} inputMode="decimal" defaultValue="3.75" className={cn(fieldControl, 'max-w-40 tabular-nums', fieldBorder(false))} />}
           </LabeledField>
-          <LabeledField label="학기 평점" required error={tooBig ? '만점 기준(4.5)보다 커요. 평점이나 만점 기준을 확인해 주세요.' : undefined} hint="값을 4.5 이하로 바꿔 보세요">
-            {(p) => <input {...p} value={gpa} onChange={(e) => setGpa(e.target.value)} inputMode="decimal" className={cn(fieldControl, 'max-w-40 tabular-nums', fieldBorder(tooBig))} />}
+          <LabeledField
+            label="학기 평점"
+            required
+            error={tooBig ? '만점 기준(4.5)보다 커요. 평점이나 만점 기준을 확인해 주세요.' : undefined}
+            hint="값을 4.5 이하로 바꿔 보세요"
+          >
+            {(p) => (
+              <input
+                {...p}
+                value={gpa}
+                onChange={(e) => setGpa(e.target.value)}
+                inputMode="decimal"
+                className={cn(fieldControl, 'max-w-40 tabular-nums', fieldBorder(tooBig))}
+              />
+            )}
           </LabeledField>
           <LabeledField label="기수" required>
             {(p) => (
@@ -543,7 +615,9 @@ export function FieldPage() {
         <UseWhen
           yes={['사용자가 값을 써넣거나 고르는 모든 폼: 제출 화면, 장학생 등록, 요청 만들기', '정해진 값 중 하나를 선택하는 칸(드롭다운)']}
           no={[
-            <>필수이고 선택지가 3개 이하일 때. <Link to="/components/selection">라디오</Link>로 펼쳐 보여 줍니다</>,
+            <>
+              필수이고 선택지가 3개 이하일 때. <Link to="/components/selection">라디오</Link>로 펼쳐 보여 줍니다
+            </>,
             '목록 위 필터. 아래 "필터 줄" 모양을 씁니다',
             '바꿀 수 없는 값을 입력 필드처럼 보이게 하기. 회색 칸(읽기 전용)으로 둡니다',
           ]}
@@ -622,7 +696,12 @@ export function FieldPage() {
       </Section>
 
       <Section title="적용 화면">
-        <UsedIn items={[{ src: 'm_submit.webp', alt: '휴대폰 제출 화면의 입력 항목', caption: '제출 화면', phone: true }, { src: 'login.webp', alt: '로그인 화면의 이메일과 비밀번호 칸', caption: '로그인' }]} />
+        <UsedIn
+          items={[
+            { src: 'm_submit.webp', alt: '휴대폰 제출 화면의 입력 항목', caption: '제출 화면', phone: true },
+            { src: 'login.webp', alt: '로그인 화면의 이메일과 비밀번호 칸', caption: '로그인' },
+          ]}
+        />
       </Section>
 
       <Section title="접근성">
@@ -630,10 +709,14 @@ export function FieldPage() {
           keyboard="라벨을 누르면 입력 필드로 포커스가 갑니다."
           reader={
             <>
-              필수는 <Code>aria-required</Code>, 오류는 <Code>aria-invalid</Code>로 알립니다. 도움말과 오류 문구는 <Code>aria-describedby</Code>로 입력 필드에 이어 함께 읽힙니다. 별표 대신 "(필수)"를 읽습니다.
+              필수는 <Code>aria-required</Code>, 오류는 <Code>aria-invalid</Code>로 알립니다. 도움말과 오류 문구는 <Code>aria-describedby</Code>로 입력 필드에
+              이어 함께 읽힙니다. 별표 대신 "(필수)"를 읽습니다.
             </>
           }
-          todo={['제출에 실패하면 첫 오류 칸으로 포커스를 옮깁니다.', 'LabeledField가 주는 id와 aria 속성을 입력 필드에 그대로 넘깁니다. 직접 만든 칸에 빠뜨리면 라벨과 오류가 읽히지 않습니다.']}
+          todo={[
+            '제출에 실패하면 첫 오류 칸으로 포커스를 옮깁니다.',
+            'LabeledField가 주는 id와 aria 속성을 입력 필드에 그대로 넘깁니다. 직접 만든 칸에 빠뜨리면 라벨과 오류가 읽히지 않습니다.',
+          ]}
           visual="입력 필드 테두리 line-input은 흰 배경에서 1.6:1로 옅습니다(디자인 결정). 그래서 라벨을 늘 칸 위에 두고, 입력 중에는 검정 2px 선으로 바뀝니다. 오류는 빨간 테두리와 텍스트를 함께 씁니다."
         />
       </Section>
@@ -676,13 +759,22 @@ export function SelectionPage() {
   const all = checked.every(Boolean)
   const some = checked.some(Boolean) && !all
   return (
-    <DocPage group={G} title="체크박스와 라디오" source={['components/form/Checkbox.tsx', 'components/form/Radio.tsx']} lead="체크박스는 여러 개를, 라디오는 하나를 고릅니다. 브라우저마다 기본 모양이 달라 직접 그립니다.">
+    <DocPage
+      group={G}
+      title="체크박스와 라디오"
+      source={['components/form/Checkbox.tsx', 'components/form/Radio.tsx']}
+      lead="체크박스는 여러 개를, 라디오는 하나를 고릅니다. 브라우저마다 기본 모양이 달라 직접 그립니다."
+    >
       <Section title="사용 시점">
         <UseWhen
           yes={['체크박스: 표에서 여러 행 선택, 켜고 끄는 항목 하나', '라디오: 필수이고 선택지가 3개 이하일 때(만점 기준 4.5 / 4.3)']}
           no={[
-            <>선택지가 4개 이상이거나 비워 둘 수 있을 때. <Link to="/components/field">드롭다운</Link>을 씁니다</>,
-            <>목록 필터. <Link to="/components/filter-chips">필터 칩</Link>을 씁니다</>,
+            <>
+              선택지가 4개 이상이거나 비워 둘 수 있을 때. <Link to="/components/field">드롭다운</Link>을 씁니다
+            </>,
+            <>
+              목록 필터. <Link to="/components/filter-chips">필터 칩</Link>을 씁니다
+            </>,
           ]}
         />
       </Section>
@@ -702,7 +794,13 @@ export function SelectionPage() {
             ))}
           </div>
         </Preview>
-        <Rules items={['일부만 선택하면 가로줄로 보입니다(테이블 헤더의 모두 고르기).', '선택하면 검정 배경에 흰 체크입니다.', '보이는 크기는 16px이고, 누르는 영역은 감싸는 줄 전체입니다.']} />
+        <Rules
+          items={[
+            '일부만 선택하면 가로줄로 보입니다(테이블 헤더의 모두 고르기).',
+            '선택하면 검정 배경에 흰 체크입니다.',
+            '보이는 크기는 16px이고, 누르는 영역은 감싸는 줄 전체입니다.',
+          ]}
+        />
       </Section>
       <Section title="라디오">
         <Preview surface>
@@ -715,7 +813,12 @@ export function SelectionPage() {
             ))}
           </div>
         </Preview>
-        <Rules items={['필수이고 선택지가 3개 이하일 때만 씁니다. 그보다 많거나 비울 수 있어야 하면 드롭다운을 씁니다(라디오는 선택한 것을 비울 수 없음).', '선택지는 가로로 나란히, 사이 24px입니다.']} />
+        <Rules
+          items={[
+            '필수이고 선택지가 3개 이하일 때만 씁니다. 그보다 많거나 비울 수 있어야 하면 드롭다운을 씁니다(라디오는 선택한 것을 비울 수 없음).',
+            '선택지는 가로로 나란히, 사이 24px입니다.',
+          ]}
+        />
       </Section>
 
       <Section title="접근성">
@@ -757,7 +860,12 @@ export function SelectionPage() {
 export function FilterChipsPage() {
   const [v, setV] = useState<string | null>(null)
   return (
-    <DocPage group={G} title="필터 칩" source={['components/ui/FilterChips.tsx']} lead="필터 칩은 목록을 상태별로 나눠 봅니다. 하나만 선택할 수 있고, 선택된 칩은 검정 배경입니다.">
+    <DocPage
+      group={G}
+      title="필터 칩"
+      source={['components/ui/FilterChips.tsx']}
+      lead="필터 칩은 목록을 상태별로 나눠 봅니다. 하나만 선택할 수 있고, 선택된 칩은 검정 배경입니다."
+    >
       <Preview>
         <FilterChips
           label="제출 상태"
@@ -777,7 +885,9 @@ export function FilterChipsPage() {
           yes={['목록을 상태 하나로 나눠 볼 때: 제출 현황, 내 할 일, 요청 관리, 장학생', '칩마다 건수를 같이 보여 주고 싶을 때']}
           no={[
             '여러 조건을 동시에 선택할 때. 드롭다운 여러 개로 된 필터 줄을 씁니다',
-            <>무언가를 할 때. <Link to="/components/button">버튼</Link>을 씁니다</>,
+            <>
+              무언가를 할 때. <Link to="/components/button">버튼</Link>을 씁니다
+            </>,
             '선택지가 7개를 넘을 때. 드롭다운을 씁니다',
           ]}
         />
@@ -795,7 +905,12 @@ export function FilterChipsPage() {
       </Section>
 
       <Section title="적용 화면">
-        <UsedIn items={[{ src: 'msubs.webp', alt: '제출 현황 위의 상태 칩', caption: '제출 현황' }, { src: 'scholars.webp', alt: '장학생 목록 위의 상태 칩', caption: '장학생 목록' }]} />
+        <UsedIn
+          items={[
+            { src: 'msubs.webp', alt: '제출 현황 위의 상태 칩', caption: '제출 현황' },
+            { src: 'scholars.webp', alt: '장학생 목록 위의 상태 칩', caption: '장학생 목록' },
+          ]}
+        />
       </Section>
 
       <Section title="접근성">
@@ -847,7 +962,12 @@ export function TablePage() {
   const [page, setPage] = useState(1)
   const [size, setSize] = useState(20)
   return (
-    <DocPage group={G} title="데이터 테이블" source={['components/ui/SortHeader.tsx', 'components/ui/RowNote.tsx', 'components/ui/Pagination.tsx', 'components/ui/PageSizeSelect.tsx']} lead="데이터 테이블은 담당자 목록(장학생 명단, 요청 관리, 제출 현황)에 쓰는 한 줄 표입니다. 열 순서와 정렬을 모든 목록에서 같게 둡니다.">
+    <DocPage
+      group={G}
+      title="데이터 테이블"
+      source={['components/ui/SortHeader.tsx', 'components/ui/RowNote.tsx', 'components/ui/Pagination.tsx', 'components/ui/PageSizeSelect.tsx']}
+      lead="데이터 테이블은 담당자 목록(장학생 명단, 요청 관리, 제출 현황)에 쓰는 한 줄 표입니다. 열 순서와 정렬을 모든 목록에서 같게 둡니다."
+    >
       <Preview caption="열 이름을 누르면 정렬됩니다. 마우스를 올리면 행 전체가 반응합니다.">
         <div className="overflow-x-auto rounded-lg bg-surface">
           <div className="min-w-[54rem]">
@@ -899,10 +1019,7 @@ export function TablePage() {
       <Section title="사용 시점">
         <UseWhen
           yes={['같은 모양의 항목을 여러 개 비교할 때: 장학생 명단, 제출 현황, 요청 관리', '정렬, 고르기, 페이지 나누기가 필요할 때']}
-          no={[
-            '장학생의 내 할 일처럼 항목이 적고 휴대폰에서 주로 볼 때. 카드 목록을 씁니다',
-            '한 사람의 정보. 상세 화면의 이름과 값 묶음을 씁니다',
-          ]}
+          no={['장학생의 내 할 일처럼 항목이 적고 휴대폰에서 주로 볼 때. 카드 목록을 씁니다', '한 사람의 정보. 상세 화면의 이름과 값 묶음을 씁니다']}
         />
       </Section>
 
@@ -968,7 +1085,13 @@ export function TablePage() {
       </Section>
 
       <Section title="적용 화면">
-        <UsedIn items={[{ src: 'msubs.webp', alt: '제출 현황 표', caption: '제출 현황' }, { src: 'scholars.webp', alt: '장학생 표', caption: '장학생 목록' }, { src: 'mhome.webp', alt: '담당자 홈의 처리할 요청 표', caption: '담당자 홈' }]} />
+        <UsedIn
+          items={[
+            { src: 'msubs.webp', alt: '제출 현황 표', caption: '제출 현황' },
+            { src: 'scholars.webp', alt: '장학생 표', caption: '장학생 목록' },
+            { src: 'mhome.webp', alt: '담당자 홈의 처리할 요청 표', caption: '담당자 홈' },
+          ]}
+        />
       </Section>
 
       <Section title="접근성">
@@ -976,10 +1099,14 @@ export function TablePage() {
           keyboard="정렬 헤더와 페이지 번호는 Tab으로 옮겨 Enter로 누릅니다. 불러오는 동안에는 aria-disabled로 누름만 막아 포커스가 빠지지 않습니다."
           reader={
             <>
-              정렬 헤더는 "이름, 오름차순으로 정렬됨"처럼 지금 상태를 이름에 붙여 읽습니다. 지금 페이지는 <Code>aria-current="page"</Code>입니다. 비고 아이콘은 읽지 않고 글자만 읽습니다.
+              정렬 헤더는 "이름, 오름차순으로 정렬됨"처럼 지금 상태를 이름에 붙여 읽습니다. 지금 페이지는 <Code>aria-current="page"</Code>입니다. 비고 아이콘은
+              읽지 않고 글자만 읽습니다.
             </>
           }
-          todo={['행 전체를 링크로 만들 때 링크 글자는 이름 열에 둡니다. 스크린 리더가 행을 이름으로 읽습니다.', '불러오는 중에는 Pagination과 SortHeader에 disabled를 넘깁니다.']}
+          todo={[
+            '행 전체를 링크로 만들 때 링크 글자는 이름 열에 둡니다. 스크린 리더가 행을 이름으로 읽습니다.',
+            '불러오는 중에는 Pagination과 SortHeader에 disabled를 넘깁니다.',
+          ]}
           visual="숫자 열은 고정폭 숫자(tabular-nums)로 자리를 맞춥니다. 행에 올리면 행 전체 배경이 바뀝니다."
         />
       </Section>
@@ -1016,7 +1143,12 @@ export function DialogPage() {
   const [form, setForm] = useState(false)
   const toast = useToast()
   return (
-    <DocPage group={G} title="다이얼로그" source={['components/ui/ConfirmDialog.tsx', 'components/ui/FormDialog.tsx']} lead="다이얼로그는 되돌릴 수 없는 액션을 한 번 더 확인하거나, 짧은 입력을 받습니다. 한 번에 하나만 엽니다.">
+    <DocPage
+      group={G}
+      title="다이얼로그"
+      source={['components/ui/ConfirmDialog.tsx', 'components/ui/FormDialog.tsx']}
+      lead="다이얼로그는 되돌릴 수 없는 액션을 한 번 더 확인하거나, 짧은 입력을 받습니다. 한 번에 하나만 엽니다."
+    >
       <Preview>
         <div className="flex flex-wrap gap-3">
           <Button variant="primary" size="default" onClick={() => setConfirm(true)}>
@@ -1050,15 +1182,28 @@ export function DialogPage() {
         }}
       >
         <LabeledField label="고칠 내용" required>
-          {(p) => <textarea {...p} rows={3} defaultValue="성적증명서의 평점과 입력한 평점이 달라요." className={cn(fieldControl, 'h-auto resize-y py-3', fieldBorder(false))} />}
+          {(p) => (
+            <textarea
+              {...p}
+              rows={3}
+              defaultValue="성적증명서의 평점과 입력한 평점이 달라요."
+              className={cn(fieldControl, 'h-auto resize-y py-3', fieldBorder(false))}
+            />
+          )}
         </LabeledField>
       </FormDialog>
 
       <Section title="사용 시점">
         <UseWhen
-          yes={['되돌릴 수 없는 액션: 최종 제출, 확인 완료, 요청 공개, 파일 삭제', '짧은 입력: 보완 요청, 마감 연장, 상태 바꾸기', '저장하지 않은 내용이 있는데 화면을 떠날 때']}
+          yes={[
+            '되돌릴 수 없는 액션: 최종 제출, 확인 완료, 요청 공개, 파일 삭제',
+            '짧은 입력: 보완 요청, 마감 연장, 상태 바꾸기',
+            '저장하지 않은 내용이 있는데 화면을 떠날 때',
+          ]}
           no={[
-            <>결과 알림. <Link to="/components/toast">토스트</Link>를 씁니다</>,
+            <>
+              결과 알림. <Link to="/components/toast">토스트</Link>를 씁니다
+            </>,
             '긴 폼. 화면으로 만듭니다',
             '다이얼로그 위에 또 다이얼로그',
           ]}
@@ -1110,7 +1255,13 @@ export function DialogPage() {
         />
       </Section>
       <Section title="사용 가이드">
-        <Rules items={['Primary 버튼 라벨은 제목과 같은 동사입니다. "확인", "예"를 쓰지 않습니다.', '처리 중에는 버튼과 Esc가 막혀 닫히지 않습니다.', '다이얼로그 안 오류는 원인이 된 칸 아래에 붙입니다.']} />
+        <Rules
+          items={[
+            'Primary 버튼 라벨은 제목과 같은 동사입니다. "확인", "예"를 쓰지 않습니다.',
+            '처리 중에는 버튼과 Esc가 막혀 닫히지 않습니다.',
+            '다이얼로그 안 오류는 원인이 된 칸 아래에 붙입니다.',
+          ]}
+        />
       </Section>
 
       <Section title="접근성">
@@ -1118,7 +1269,8 @@ export function DialogPage() {
           keyboard="열리면 첫 입력 필드(없으면 취소 버튼)으로 포커스가 가고, 다이얼로그 밖으로 나가지 않습니다. Esc로 닫으면 연 버튼으로 돌아옵니다."
           reader={
             <>
-              브라우저 기본 <Code>dialog</Code>를 씁니다. 제목은 <Code>aria-labelledby</Code>로 이어 열릴 때 읽힙니다. 확인 다이얼로그는 설명도 <Code>aria-describedby</Code>로 이어 함께 읽힙니다.
+              브라우저 기본 <Code>dialog</Code>를 씁니다. 제목은 <Code>aria-labelledby</Code>로 이어 열릴 때 읽힙니다. 확인 다이얼로그는 설명도{' '}
+              <Code>aria-describedby</Code>로 이어 함께 읽힙니다.
             </>
           }
           todo={['처리 중에는 busy를 넘겨 닫히지 않게 합니다.', '다이얼로그 안 입력 필드가 있으면 첫 칸이 포커스를 받도록 순서를 맞춥니다.']}
@@ -1156,7 +1308,12 @@ export function DialogPage() {
 
 export function BannerPage() {
   return (
-    <DocPage group={G} title="배너" source={['components/ui/Banner.tsx']} lead="배너는 화면 전체에 걸친 안내나 실패를 알립니다. 읽고 나서 할 일이 있는 내용이라 저절로 사라지지 않습니다.">
+    <DocPage
+      group={G}
+      title="배너"
+      source={['components/ui/Banner.tsx']}
+      lead="배너는 화면 전체에 걸친 안내나 실패를 알립니다. 읽고 나서 할 일이 있는 내용이라 저절로 사라지지 않습니다."
+    >
       <Preview surface>
         <div className="flex flex-col gap-3">
           <Banner tone="info" title="마감 연장을 받았어요">
@@ -1165,13 +1322,7 @@ export function BannerPage() {
           <Banner tone="warning" title="보완 요청을 받았어요">
             고칠 항목만 다시 입력하고 제출해 주세요.
           </Banner>
-          <Banner
-            tone="danger"
-            title="저장하지 못했어요"
-            action={
-              <Button size="compact">다시 시도</Button>
-            }
-          >
+          <Banner tone="danger" title="저장하지 못했어요" action={<Button size="compact">다시 시도</Button>}>
             서버에 연결하지 못했어요. 입력한 내용은 그대로 있어요.
           </Banner>
           <Banner tone="success" title="제출했어요">
@@ -1181,11 +1332,21 @@ export function BannerPage() {
       </Preview>
       <Section title="사용 시점">
         <UseWhen
-          yes={['화면 전체와 관련된 실패: 저장하지 못했어요', '읽고 행동해야 하는 안내: 보완 요청을 받았어요, 마감 연장을 받았어요', '제출을 마친 화면처럼 결과를 크게 보여 줄 때']}
+          yes={[
+            '화면 전체와 관련된 실패: 저장하지 못했어요',
+            '읽고 행동해야 하는 안내: 보완 요청을 받았어요, 마감 연장을 받았어요',
+            '제출을 마친 화면처럼 결과를 크게 보여 줄 때',
+          ]}
           no={[
-            <>입력 필드 하나의 문제. <Link to="/components/field">칸 아래 오류</Link>로 씁니다</>,
-            <>끝난 일의 짧은 결과. <Link to="/components/toast">토스트</Link>를 씁니다</>,
-            <>담당자가 남긴 사유. <Link to="/components/revision-note">보완 요청 메모</Link>를 씁니다</>,
+            <>
+              입력 필드 하나의 문제. <Link to="/components/field">칸 아래 오류</Link>로 씁니다
+            </>,
+            <>
+              끝난 일의 짧은 결과. <Link to="/components/toast">토스트</Link>를 씁니다
+            </>,
+            <>
+              담당자가 남긴 사유. <Link to="/components/revision-note">보완 요청 메모</Link>를 씁니다
+            </>,
           ]}
         />
       </Section>
@@ -1293,7 +1454,9 @@ export function ToastPage() {
         <UseWhen
           yes={['성공했는데 화면에 결과가 따로 보이지 않을 때: 보완 요청 보내기, 상태 바꾸기, 요청 공개']}
           no={[
-            <>실패와 읽고 행동해야 하는 안내. <Link to="/components/banner">배너</Link>를 씁니다</>,
+            <>
+              실패와 읽고 행동해야 하는 안내. <Link to="/components/banner">배너</Link>를 씁니다
+            </>,
             '임시 저장. 버튼 옆에 저장한 시각을 남깁니다',
             '제출 완료처럼 결과를 크게 보여 줄 때. 성공 배너를 씁니다',
           ]}
@@ -1326,7 +1489,8 @@ export function ToastPage() {
       <Section title="코드">
         <Text>
           <p>
-            <Code>{"const toast = useToast()"}</Code> 다음 <Code>{"toast('보완 요청을 보냈어요')"}</Code>. 앱 맨 바깥에 <Code>ToastProvider</Code>가 있어야 합니다.
+            <Code>{'const toast = useToast()'}</Code> 다음 <Code>{"toast('보완 요청을 보냈어요')"}</Code>. 앱 맨 바깥에 <Code>ToastProvider</Code>가 있어야
+            합니다.
           </p>
         </Text>
       </Section>
@@ -1347,13 +1511,22 @@ export function ToastPage() {
 
 export function StatePage() {
   return (
-    <DocPage group={G} title="불러오는 중과 빈 화면" source={['components/ui/StateView.tsx']} lead="불러오는 중과 빈 화면은 목록이 비었거나, 불러오는 중이거나, 불러오지 못했을 때 그 자리에 보여 줍니다.">
+    <DocPage
+      group={G}
+      title="불러오는 중과 빈 화면"
+      source={['components/ui/StateView.tsx']}
+      lead="불러오는 중과 빈 화면은 목록이 비었거나, 불러오는 중이거나, 불러오지 못했을 때 그 자리에 보여 줍니다."
+    >
       <Section title="사용 시점">
         <UseWhen
           yes={['목록이나 카드 자리를 채우는 데이터가 없거나 아직 오지 않았을 때', '불러오기에 실패해 다시 시도가 필요할 때']}
           no={[
-            <>저장이나 제출 실패. <Link to="/components/banner">배너</Link>를 씁니다</>,
-            <>버튼을 누른 뒤 기다릴 때. <Link to="/components/button">버튼의 처리 중</Link>을 씁니다</>,
+            <>
+              저장이나 제출 실패. <Link to="/components/banner">배너</Link>를 씁니다
+            </>,
+            <>
+              버튼을 누른 뒤 기다릴 때. <Link to="/components/button">버튼의 처리 중</Link>을 씁니다
+            </>,
           ]}
         />
       </Section>
@@ -1423,7 +1596,12 @@ export function StatePage() {
 
 export function RevisionNotePage() {
   return (
-    <DocPage group={G} title="보완 요청 메모" source={['components/ui/RevisionNote.tsx']} lead="보완 요청 메모는 담당자가 남긴 보완 사유입니다. 경고 상자처럼 보이지 않게, 배경 없이 라벨과 텍스트로만 씁니다.">
+    <DocPage
+      group={G}
+      title="보완 요청 메모"
+      source={['components/ui/RevisionNote.tsx']}
+      lead="보완 요청 메모는 담당자가 남긴 보완 사유입니다. 경고 상자처럼 보이지 않게, 배경 없이 라벨과 텍스트로만 씁니다."
+    >
       <Preview surface>
         <div className="flex max-w-md flex-col gap-4">
           <div className="flex items-center gap-2">
@@ -1440,7 +1618,9 @@ export function RevisionNotePage() {
         <UseWhen
           yes={['장학생의 할 일 카드와 제출 화면에서 담당자가 남긴 보완 사유를 보여 줄 때', '담당자 검토 화면의 처리 이력']}
           no={[
-            <>시스템이 알리는 안내. <Link to="/components/banner">배너</Link>를 씁니다</>,
+            <>
+              시스템이 알리는 안내. <Link to="/components/banner">배너</Link>를 씁니다
+            </>,
             '장학생이 남긴 메모. 일반 글자로 둡니다',
           ]}
         />
@@ -1458,7 +1638,12 @@ export function RevisionNotePage() {
       </Section>
 
       <Section title="적용 화면">
-        <UsedIn items={[{ src: 'm_tasks.webp', alt: '휴대폰 내 할 일 카드의 보완 요청 메모', caption: '내 할 일 카드', phone: true }, { src: 'submit.webp', alt: '제출 화면 제목 아래 보완 요청 메모', caption: '제출 화면' }]} />
+        <UsedIn
+          items={[
+            { src: 'm_tasks.webp', alt: '휴대폰 내 할 일 카드의 보완 요청 메모', caption: '내 할 일 카드', phone: true },
+            { src: 'submit.webp', alt: '제출 화면 제목 아래 보완 요청 메모', caption: '제출 화면' },
+          ]}
+        />
       </Section>
 
       <Section title="접근성">
@@ -1494,7 +1679,18 @@ export function RevisionNotePage() {
 
 export function NavigationPage() {
   return (
-    <DocPage group={G} title="페이지 제목과 메뉴" source={['components/ui/PageTitle.tsx', 'components/brand/BrandLockup.tsx', 'components/brand/Dinjae.tsx', 'components/ui/MetaList.tsx', 'app/layouts/ManagerLayout.tsx']} lead="페이지 제목과 메뉴는 모든 화면 위쪽에 같은 자리로 놓입니다. 담당자와 장학생 모두 검정 상단 바를 쓰고, 담당자는 상단 바 가운데에 메뉴를 둡니다.">
+    <DocPage
+      group={G}
+      title="페이지 제목과 메뉴"
+      source={[
+        'components/ui/PageTitle.tsx',
+        'components/brand/BrandLockup.tsx',
+        'components/brand/Dinjae.tsx',
+        'components/ui/MetaList.tsx',
+        'app/layouts/ManagerLayout.tsx',
+      ]}
+      lead="페이지 제목과 메뉴는 모든 화면 위쪽에 같은 자리로 놓입니다. 담당자와 장학생 모두 검정 상단 바를 쓰고, 담당자는 상단 바 가운데에 메뉴를 둡니다."
+    >
       <Section title="로고와 디인재 캐릭터">
         <Preview surface className="overflow-x-auto">
           <div className="flex flex-wrap items-end gap-10">
@@ -1507,7 +1703,13 @@ export function NavigationPage() {
             </Specimen>
           </div>
         </Preview>
-        <Rules items={['kt 로고는 재단 원본 그림을 쓰고, 서비스 이름은 KT 서체 Medium으로 한 줄에 둡니다.', '디인재 캐릭터는 재단 원본 그림에 움직임만 더합니다. 다시 그리지 않습니다.', '캐릭터는 로그인처럼 로그인 전 화면에만 둡니다.']} />
+        <Rules
+          items={[
+            'kt 로고는 재단 원본 그림을 쓰고, 서비스 이름은 KT 서체 Medium으로 한 줄에 둡니다.',
+            '디인재 캐릭터는 재단 원본 그림에 움직임만 더합니다. 다시 그리지 않습니다.',
+            '캐릭터는 로그인처럼 로그인 전 화면에만 둡니다.',
+          ]}
+        />
       </Section>
       <Section title="페이지 제목">
         <Preview surface>
@@ -1569,7 +1771,8 @@ export function NavigationPage() {
           keyboard="상단 바의 메뉴는 Tab으로 옮겨 Enter로 엽니다. 768px보다 좁으면 메뉴 버튼으로 연 왼쪽 메뉴를 Esc로 닫습니다."
           reader={
             <>
-              메뉴는 <Code>nav</Code>에 "담당자 메뉴" 이름을 붙이고, 지금 화면은 <Code>aria-current="page"</Code>로 알립니다. 페이지 제목은 화면마다 하나뿐인 <Code>h1</Code>입니다.
+              메뉴는 <Code>nav</Code>에 "담당자 메뉴" 이름을 붙이고, 지금 화면은 <Code>aria-current="page"</Code>로 알립니다. 페이지 제목은 화면마다 하나뿐인{' '}
+              <Code>h1</Code>입니다.
             </>
           }
           todo={['화면마다 PageTitle을 하나만 둡니다.', '메뉴 이름과 PageTitle 글자를 똑같이 씁니다.']}

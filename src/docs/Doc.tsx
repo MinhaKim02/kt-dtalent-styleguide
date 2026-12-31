@@ -11,7 +11,7 @@ export function DocPage({ group, title, lead, source, children }: { group: strin
       <header className="prose flex flex-col gap-4">
         <p className="text-label-sm text-ink-3">{group}</p>
         <h1 className="m-0 text-display-sm md:text-display">{title}</h1>
-        <p className="text-title-2 font-normal text-ink-2">{lead}</p>
+        <p className="text-title-2 font-normal text-balance text-ink-2">{lead}</p>
         {source && (
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-caption text-ink-3">
             <span>코드</span>
@@ -72,10 +72,11 @@ export function Specimen({ label, children, className }: { label: ReactNode; chi
 }
 
 // 규칙 표. 첫 행은 열 이름
-export function RuleTable({ head, rows, className }: { head: ReactNode[]; rows: ReactNode[][]; className?: string }) {
+// wide: 열이 많아 좁은 화면에서 칸이 너무 좁아지는 표. 화면보다 좁으면 표 안에서 옆으로 밀어 본다
+export function RuleTable({ head, rows, className, wide }: { head: ReactNode[]; rows: ReactNode[][]; className?: string; wide?: boolean }) {
   return (
     <div className={cn('overflow-x-auto', className)}>
-      <table className="w-full border-collapse text-left text-body">
+      <table className={cn('w-full border-collapse text-left text-body', wide && 'min-w-xl')}>
         <thead>
           <tr>
             {head.map((h, i) => (
@@ -217,6 +218,7 @@ export function A11y({ keyboard, reader, visual, todo }: { keyboard?: ReactNode;
 export function Props({ rows }: { rows: [string, string, string, ReactNode][] }) {
   return (
     <RuleTable
+      wide
       head={['속성', '타입', '기본값', '설명']}
       rows={rows.map(([name, type, def, desc]) => [<Code key="n">{name}</Code>, <span key="t" className="doc-mono text-caption">{type}</span>, def ? <span key="d" className="whitespace-nowrap"><Code>{def}</Code></span> : '–', desc])}
     />

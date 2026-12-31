@@ -23,7 +23,10 @@ import { changes } from '../docs/changes'
 /* ───────── 소개 ───────── */
 
 const principles = [
-  ['흑백이 일을 하고, 브랜드 색은 표식에만 쓴다', '텍스트, 버튼, 선은 회색 단계로만 만듭니다. 새싹 초록은 디인재 캐릭터와 첫 화면 배경에, KT 레드는 로고 안에만 둡니다.'],
+  [
+    '흑백이 일을 하고, 브랜드 색은 표식에만 쓴다',
+    '텍스트, 버튼, 선은 회색 단계로만 만듭니다. 새싹 초록은 디인재 캐릭터와 첫 화면 배경에, KT 레드는 로고 안에만 둡니다.',
+  ],
   ['조용한 업무 도구', '담당자는 수십 건을 이어서 검토합니다. 오래 봐도 피곤하지 않게 그림자를 줄이고, 옅은 선과 면의 차이로 나눕니다.'],
   ['할 일이 먼저 보인다', '상태 배경색은 손댈 일이 있는 상태에만 깔고, 목록은 담당자가 손댈 순서로 보여 줍니다.'],
   ['모양으로도 구분한다', '색만으로 뜻을 전하지 않습니다. 상태 배지는 점과 텍스트, 비고는 아이콘과 텍스트입니다.'],
@@ -89,7 +92,7 @@ export function HomePage() {
               스타일가이드
             </span>
           </h1>
-          <p className="hero-line max-w-xl text-title-2 font-normal text-ink-2" style={{ animationDelay: '0.65s' }}>
+          <p className="hero-line max-w-xl text-title-2 font-normal text-balance text-ink-2" style={{ animationDelay: '0.65s' }}>
             장학생은 서류를 내고, 담당자는 검토합니다. 두 사람이 쓰는 화면의 색, 타이포그래피, 컴포넌트를 한곳에 모았습니다.
           </p>
           <div className="hero-line flex flex-wrap gap-3 pt-2" style={{ animationDelay: '0.8s' }}>
@@ -171,7 +174,11 @@ export function HomePage() {
       <Section title="구성">
         <div className="grid gap-4 md:grid-cols-2">
           {nav.slice(1).map((g) => (
-            <Link key={g.label} to={g.items[0].path} className="group flex flex-col gap-3 rounded-lg p-6 text-ink no-underline ring-1 ring-line-subtle transition-shadow hover:ring-line">
+            <Link
+              key={g.label}
+              to={g.items[0].path}
+              className="group flex flex-col gap-3 rounded-lg p-6 text-ink no-underline ring-1 ring-line-subtle transition-shadow hover:ring-line"
+            >
               <span aria-hidden className="mb-2 flex h-20 items-center gap-3 overflow-hidden rounded-md bg-canvas px-5">
                 {groupVisual[g.label]}
               </span>
@@ -192,7 +199,7 @@ export function HomePage() {
             ['사용 시점', '사용할 때와 사용하지 않을 때. 대신 쓸 컴포넌트 링크'],
             ['구성 요소', '번호를 붙인 실제 컴포넌트와 각 요소 이름'],
             ['종류, 크기, 상태', 'Variant, Size, State와 쓰는 곳'],
-            ['사용 가이드', '규칙과 Do / Don\'t 예시'],
+            ['사용 가이드', "규칙과 Do / Don't 예시"],
             ['적용 화면', '서비스에 적용된 실제 화면'],
             ['접근성', '기본 지원과 추가로 지원해야 할 것'],
             ['Props', '자주 쓰는 속성 표'],
@@ -212,8 +219,12 @@ export function HomePage() {
       <Section title="코드와 함께 바뀝니다">
         <Rules
           items={[
-            <>색, 타이포그래피, 간격 같은 값은 프론트 레포의 <Code>design/tokens.json</Code>에서 읽습니다.</>,
-            <>버튼, 배지, 표 같은 컴포넌트는 프론트 레포의 <Code>src/components</Code>를 그대로 불러와 그립니다.</>,
+            <>
+              색, 타이포그래피, 간격 같은 값은 프론트 레포의 <Code>design/tokens.json</Code>에서 읽습니다.
+            </>,
+            <>
+              버튼, 배지, 표 같은 컴포넌트는 프론트 레포의 <Code>src/components</Code>를 그대로 불러와 그립니다.
+            </>,
             '이 사이트는 매일 새벽 프론트 main을 받아 다시 만듭니다. 서비스에서 컴포넌트를 고치면 다음 날 여기도 바뀝니다.',
             '설명 글은 이 사이트 레포에 있어서, 규칙이 바뀌면 글은 따로 고칩니다.',
           ]}
@@ -324,7 +335,13 @@ export function FeedbackPatternPage() {
       </Section>
 
       <Section title="규칙">
-        <Rules items={['성공은 토스트, 실패는 배너입니다.', '되돌릴 수 없는 액션만 다이얼로그로 한 번 더 묻습니다. 버튼 라벨은 "확인" 대신 액션 이름입니다.', '화면의 버튼이나 결과가 이미 말하는 내용은 안내 문장으로 다시 쓰지 않습니다.']} />
+        <Rules
+          items={[
+            '성공은 토스트, 실패는 배너입니다.',
+            '되돌릴 수 없는 액션만 다이얼로그로 한 번 더 묻습니다. 버튼 라벨은 "확인" 대신 액션 이름입니다.',
+            '화면의 버튼이나 결과가 이미 말하는 내용은 안내 문장으로 다시 쓰지 않습니다.',
+          ]}
+        />
       </Section>
     </DocPage>
   )
@@ -367,11 +384,7 @@ export function SubmitPatternPage() {
       <Section title="일이 생겼을 때">
         <div className="grid gap-4 md:grid-cols-2">
           <Tile title="제출에 실패했을 때" meta="입력값은 그대로">
-            <Banner
-              tone="danger"
-              title="제출하지 못했어요"
-              action={<Button size="compact">다시 시도</Button>}
-            >
+            <Banner tone="danger" title="제출하지 못했어요" action={<Button size="compact">다시 시도</Button>}>
               서버에 연결하지 못했어요. 입력한 내용은 그대로 있어요.
             </Banner>
           </Tile>
@@ -382,7 +395,9 @@ export function SubmitPatternPage() {
             <RevisionNote reason="평점이 성적증명서와 다릅니다. 확인해 주세요." hint="고칠 항목만 다시 입력하면 돼요." />
           </Tile>
         </div>
-        <Text>보완 요청을 받으면 고칠 칸 라벨 옆에 "고칠 항목"이 붙고, 나머지 칸은 자물쇠와 함께 읽기 전용이 됩니다. 고친 칸이 있을 때만 다시 제출할 수 있습니다.</Text>
+        <Text>
+          보완 요청을 받으면 고칠 칸 라벨 옆에 "고칠 항목"이 붙고, 나머지 칸은 자물쇠와 함께 읽기 전용이 됩니다. 고친 칸이 있을 때만 다시 제출할 수 있습니다.
+        </Text>
       </Section>
 
       <Section title="실제 화면">
@@ -515,7 +530,11 @@ export function ImportPatternPage() {
 
 export function PasswordPatternPage() {
   return (
-    <DocPage group={P} title="임시 비밀번호 전달" lead="장학생을 등록하면 임시 비밀번호가 만들어집니다. 로그인 안내 메일로 보내는 것이 기본이고, 파일과 화면 표시는 메일을 쓸 수 없을 때의 보조입니다.">
+    <DocPage
+      group={P}
+      title="임시 비밀번호 전달"
+      lead="장학생을 등록하면 임시 비밀번호가 만들어집니다. 로그인 안내 메일로 보내는 것이 기본이고, 파일과 화면 표시는 메일을 쓸 수 없을 때의 보조입니다."
+    >
       <Section title="등록 결과 화면">
         <Preview surface>
           <div className="flex max-w-xl flex-col gap-6">
@@ -547,7 +566,12 @@ export function PasswordPatternPage() {
         />
       </Section>
       <Section title="다시 보내기">
-        <Rules items={['장학생 상세의 [임시 비밀번호 다시 보내기]로 새 임시 비밀번호를 메일로 보냅니다.', '계정이 잠겼거나 사용 중지면 버튼을 숨기고 이유를 보여 줍니다.']} />
+        <Rules
+          items={[
+            '장학생 상세의 [임시 비밀번호 다시 보내기]로 새 임시 비밀번호를 메일로 보냅니다.',
+            '계정이 잠겼거나 사용 중지면 버튼을 숨기고 이유를 보여 줍니다.',
+          ]}
+        />
       </Section>
     </DocPage>
   )
@@ -562,10 +586,16 @@ export function WritingPage() {
     <DocPage group={W} title="화면 문구" lead="사용자가 할 일을 먼저, 짧고 쉬운 말로 씁니다.">
       <Section title="규칙">
         <div className="flex flex-col gap-10">
-          <DoDont rule="말끝은 해요체" yes={<span>평점을 입력해 주세요</span>} no={<span>평점을 입력하세요</span>} />
-          <DoDont rule="할 일을 먼저" yes={<span>직전 학기 평점을 입력해 주세요</span>} no={<span>평점 입력이 필요합니다</span>} />
+          <DoDont rule="말끝은 해요체" noWhy="명령하는 말처럼 들립니다." yes={<span>평점을 입력해 주세요</span>} no={<span>평점을 입력하세요</span>} />
+          <DoDont
+            rule="할 일을 먼저"
+            noWhy="무엇을 해야 하는지 바로 보이지 않습니다."
+            yes={<span>직전 학기 평점을 입력해 주세요</span>}
+            no={<span>평점 입력이 필요합니다</span>}
+          />
           <DoDont
             rule="버튼은 동사로 끝냄"
+            noWhy="버튼만 보고는 누르면 무슨 일이 생기는지 알 수 없습니다."
             yes={
               <>
                 <Button variant="primary">보완 요청 보내기</Button>
@@ -579,7 +609,12 @@ export function WritingPage() {
               </>
             }
           />
-          <DoDont rule='결과는 "~했어요"' yes={<ToastLook>보완 요청을 보냈어요</ToastLook>} no={<ToastLook>보완 요청이 완료되었습니다</ToastLook>} />
+          <DoDont
+            rule='결과는 "~했어요"'
+            noWhy="딱딱하고 길게 읽힙니다."
+            yes={<ToastLook>보완 요청을 보냈어요</ToastLook>}
+            no={<ToastLook>보완 요청이 완료되었습니다</ToastLook>}
+          />
           <DoDont
             rule="나열은 간격, 쉼표, 줄바꿈"
             yes={
@@ -589,10 +624,20 @@ export function WritingPage() {
               </span>
             }
             no={<span className="text-ink-2">2025년 선발 · 한양대학교</span>}
-            note="가운뎃점으로 잇지 않습니다."
+            noWhy="항목이 끊겨 보여 읽기 어렵습니다."
           />
-          <DoDont rule="방어하는 말을 빼기" yes={<span>마감 뒤에도 낼 수 있어요</span>} no={<span>단, 마감 이후 제출 시 불이익이 있을 수 있음</span>} />
-          <DoDont rule="같은 것은 같은 이름으로" yes={<span>메뉴 "요청 관리" = 화면 제목 "요청 관리"</span>} no={<span>메뉴 "요청 관리", 제목 "제출 요청 목록"</span>} />
+          <DoDont
+            rule="방어하는 말을 빼기"
+            noWhy="할 수 있는 일보다 불이익이 먼저 보입니다."
+            yes={<span>마감 뒤에도 낼 수 있어요</span>}
+            no={<span>단, 마감 이후 제출 시 불이익이 있을 수 있음</span>}
+          />
+          <DoDont
+            rule="같은 것은 같은 이름으로"
+            noWhy="같은 화면인지 헷갈립니다."
+            yes={<span>메뉴 "요청 관리" = 화면 제목 "요청 관리"</span>}
+            no={<span>메뉴 "요청 관리", 제목 "제출 요청 목록"</span>}
+          />
         </div>
       </Section>
       <Section title="자주 쓰는 이름">
@@ -626,6 +671,7 @@ export function ErrorWritingPage() {
         <div className="flex flex-col gap-10">
           <DoDont
             rule="무엇이 안 됐는지와 이유"
+            noWhy="무엇이 왜 안 됐는지 알 수 없습니다."
             yes={
               <Banner tone="danger" title="메일을 보내지 못했어요">
                 메일 서버가 아직 설정되지 않아 보낼 수 없어요.
@@ -633,11 +679,36 @@ export function ErrorWritingPage() {
             }
             no={<Banner tone="danger" title="오류가 발생했습니다." />}
           />
-          <DoDont rule="다음에 할 일" yes={<span>새로고침해서 지금 상태를 확인해 주세요.</span>} no={<span>잠시 뒤 다시 시도하세요.</span>} />
-          <DoDont rule="서버 메시지를 그대로 보여 주지 않음" yes={<span>형식이 맞지 않는 항목이 있어요. 입력한 내용을 확인해 주세요.</span>} no={<span>요청 값이 올바르지 않습니다.</span>} />
-          <DoDont rule="사용자 탓을 하지 않음" yes={<FormError>이메일이나 비밀번호가 맞지 않아요.</FormError>} no={<FormError>잘못 입력했어요.</FormError>} />
-          <DoDont rule="입력이 남아 있으면 알림" yes={<span>서버에 연결하지 못했어요. 입력한 내용은 그대로 있어요.</span>} no={<span>연결 실패</span>} />
-          <DoDont rule="물어볼 곳" yes={<span>담당자 화면은 개발팀, 장학생 화면은 담당자</span>} no={<span>고객센터에 문의하세요</span>} />
+          <DoDont
+            rule="다음에 할 일"
+            noWhy="언제, 무엇을 다시 해야 하는지 알 수 없습니다."
+            yes={<span>새로고침해서 지금 상태를 확인해 주세요.</span>}
+            no={<span>잠시 뒤 다시 시도하세요.</span>}
+          />
+          <DoDont
+            rule="서버 메시지를 그대로 보여 주지 않음"
+            noWhy="서버가 보낸 개발용 문장이라 사용자가 이해하기 어렵습니다."
+            yes={<span>형식이 맞지 않는 항목이 있어요. 입력한 내용을 확인해 주세요.</span>}
+            no={<span>요청 값이 올바르지 않습니다.</span>}
+          />
+          <DoDont
+            rule="사용자 탓을 하지 않음"
+            noWhy="사용자를 탓하는 말로 들립니다."
+            yes={<FormError>이메일이나 비밀번호가 맞지 않아요.</FormError>}
+            no={<FormError>잘못 입력했어요.</FormError>}
+          />
+          <DoDont
+            rule="입력이 남아 있으면 알림"
+            noWhy="입력한 내용이 사라졌는지 걱정하게 됩니다."
+            yes={<span>서버에 연결하지 못했어요. 입력한 내용은 그대로 있어요.</span>}
+            no={<span>연결 실패</span>}
+          />
+          <DoDont
+            rule="물어볼 곳"
+            noWhy="이 서비스에는 고객센터가 없습니다."
+            yes={<span>담당자 화면은 개발팀, 장학생 화면은 담당자</span>}
+            no={<span>고객센터에 문의하세요</span>}
+          />
         </div>
       </Section>
       <Section title="어디에 두나">
@@ -674,7 +745,11 @@ export function ErrorWritingPage() {
 
 export function ChangesPage() {
   return (
-    <DocPage group="시작하기" title="업데이트 기록" lead="이 스타일가이드에서 바뀐 것을 최근 순으로 적습니다. 컴포넌트 자체의 변경은 프론트 레포의 커밋 기록을 봅니다.">
+    <DocPage
+      group="시작하기"
+      title="업데이트 기록"
+      lead="이 스타일가이드에서 바뀐 것을 최근 순으로 적습니다. 컴포넌트 자체의 변경은 프론트 레포의 커밋 기록을 봅니다."
+    >
       <ol className="m-0 flex list-none flex-col p-0">
         {changes.map((c) => (
           <li key={c.date + c.title} data-reveal className="grid gap-3 border-t border-line-subtle py-8 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-8">
@@ -683,7 +758,12 @@ export function ChangesPage() {
                 {c.date}
               </time>
               {c.pr && (
-                <a href={`https://github.com/MinhaKim02/kt-dtalent-styleguide/pull/${c.pr}`} target="_blank" rel="noreferrer" className="text-caption text-ink-3 underline-offset-4 hover:text-ink">
+                <a
+                  href={`https://github.com/MinhaKim02/kt-dtalent-styleguide/pull/${c.pr}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-caption text-ink-3 underline-offset-4 hover:text-ink"
+                >
                   PR #{c.pr}
                   <span className="sr-only">(새 탭)</span>
                 </a>

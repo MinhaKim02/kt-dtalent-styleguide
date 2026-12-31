@@ -10,6 +10,19 @@
   ::selection {
     background: var(--color-gray-200);
   }
+  /* 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 단어만 남지 않게(지원하지 않는 브라우저는 보통 줄바꿈) */
+  h1,
+  h2,
+  h3,
+  figcaption {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  td,
+  dd {
+    text-wrap: pretty;
+  }
 }
 
 /* 문서 본문의 글. 읽는 글은 한 줄이 너무 길지 않게 */
@@ -31,7 +44,8 @@ td:first-child .doc-code {
   border-radius: var(--radius-xs, 2px);
   background: var(--color-surface-sunken);
   color: var(--color-ink);
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 @source inline("text-{display,display-sm,number,title-1,title-2,body,body-long,input-touch,body-strong,label,label-sm,caption,overline}");
 
