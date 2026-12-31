@@ -167,7 +167,7 @@ export function ButtonPage() {
       <Section title="사용 가이드">
         <div className="flex flex-col gap-10">
           <DoDont
-            rule="Primary 버튼은 화면에 하나"
+            rule="Primary 버튼은 화면에 하나" noWhy="어느 버튼이 중요한지 알 수 없습니다."
             yes={
               <>
                 <Button>임시 저장</Button>
@@ -182,7 +182,7 @@ export function ButtonPage() {
             }
           />
           <DoDont
-            rule="글자는 무엇을 하는지 동사로"
+            rule="라벨은 무엇을 하는지 동사로" noWhy="버튼만 보고는 누르면 무엇이 일어나는지 알 수 없습니다."
             yes={
               <>
                 <Button>취소</Button>

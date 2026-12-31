@@ -11,7 +11,7 @@ export function DocPage({ group, title, lead, source, children }: { group: strin
       <header className="prose flex flex-col gap-4">
         <p className="text-label-sm text-ink-3">{group}</p>
         <h1 className="m-0 text-display-sm md:text-display">{title}</h1>
-        <p className="text-title-2 font-normal text-ink-2">{lead}</p>
+        <p className="text-title-2 font-normal text-balance text-ink-2">{lead}</p>
         {source && (
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-caption text-ink-3">
             <span>코드</span>

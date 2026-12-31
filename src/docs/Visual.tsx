@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { Check, X } from 'lucide-react'
 import { cn } from '@fe/lib/cn'
 
 // 글로만 설명하던 내용을 그림으로 보여 주는 조각들
@@ -47,28 +46,33 @@ export function Annotated({ src, alt, marks }: { src: string; alt: string; marks
 }
 
 // 이렇게 / 이렇게 쓰지 않음. 예시는 실제 컴포넌트로 그린다
-export function DoDont({ rule, yes, no, note }: { rule: string; yes: ReactNode; no: ReactNode; note?: ReactNode }) {
+export function DoDont({ rule, yes, no, note, yesWhy, noWhy }: { rule: string; yes: ReactNode; no: ReactNode; note?: ReactNode; yesWhy?: ReactNode; noWhy?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-3">
-      <p className="m-0 text-label">{rule}</p>
-      <div className="grid gap-3 md:grid-cols-2">
-        <Example good>{yes}</Example>
-        <Example>{no}</Example>
+    <figure className="m-0 flex flex-col gap-4">
+      <figcaption className="text-label">{rule}</figcaption>
+      <div className="grid gap-x-4 gap-y-6 md:grid-cols-2">
+        <Example good why={yesWhy}>
+          {yes}
+        </Example>
+        <Example why={noWhy}>{no}</Example>
       </div>
       {note && <p className="m-0 text-caption text-ink-3">{note}</p>}
-    </div>
+    </figure>
   )
 }
 
-function Example({ good, children }: { good?: boolean; children: ReactNode }) {
-  const Icon = good ? Check : X
+// 예시 화면 아래에 색 막대와 Do, Don't를 단다(Carbon, Polaris와 같은 형식). 아이콘과 색 바탕 카드는 쓰지 않는다
+function Example({ good, why, children }: { good?: boolean; why?: ReactNode; children: ReactNode }) {
   return (
-    <div className={cn('flex flex-col gap-4 rounded-lg border-t-2 bg-canvas p-5', good ? 'border-success-dot' : 'border-danger-line')}>
-      <span className={cn('flex items-center gap-1.5 text-label-sm', good ? 'text-success-text' : 'text-danger-text')}>
-        <Icon size={16} strokeWidth={2.5} aria-hidden />
-        {good ? 'Do' : "Don't"}
-      </span>
-      <div inert className="flex min-h-10 flex-wrap items-center gap-2 text-body text-ink">{children}</div>
+    <div className="flex flex-col">
+      <div inert className="flex min-h-24 flex-wrap items-center gap-2 rounded-t-md bg-canvas px-6 py-6 text-body text-ink">
+        {children}
+      </div>
+      <div aria-hidden className={cn('h-1', good ? 'bg-success-dot' : 'bg-danger-line')} />
+      <p className="m-0 flex flex-col gap-1 pt-3 text-caption text-ink-3">
+        <span className={cn('font-semibold', good ? 'text-success-text' : 'text-danger-text')}>{good ? 'Do' : "Don't"}</span>
+        {why}
+      </p>
     </div>
   )
 }

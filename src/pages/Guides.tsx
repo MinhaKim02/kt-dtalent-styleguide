@@ -89,7 +89,7 @@ export function HomePage() {
               스타일가이드
             </span>
           </h1>
-          <p className="hero-line max-w-xl text-title-2 font-normal text-ink-2" style={{ animationDelay: '0.65s' }}>
+          <p className="hero-line max-w-xl text-title-2 font-normal text-balance text-ink-2" style={{ animationDelay: '0.65s' }}>
             장학생은 서류를 내고, 담당자는 검토합니다. 두 사람이 쓰는 화면의 색, 타이포그래피, 컴포넌트를 한곳에 모았습니다.
           </p>
           <div className="hero-line flex flex-wrap gap-3 pt-2" style={{ animationDelay: '0.8s' }}>
@@ -562,10 +562,10 @@ export function WritingPage() {
     <DocPage group={W} title="화면 문구" lead="사용자가 할 일을 먼저, 짧고 쉬운 말로 씁니다.">
       <Section title="규칙">
         <div className="flex flex-col gap-10">
-          <DoDont rule="말끝은 해요체" yes={<span>평점을 입력해 주세요</span>} no={<span>평점을 입력하세요</span>} />
-          <DoDont rule="할 일을 먼저" yes={<span>직전 학기 평점을 입력해 주세요</span>} no={<span>평점 입력이 필요합니다</span>} />
+          <DoDont rule="말끝은 해요체" noWhy="명령하는 말처럼 들립니다." yes={<span>평점을 입력해 주세요</span>} no={<span>평점을 입력하세요</span>} />
+          <DoDont rule="할 일을 먼저" noWhy="무엇을 해야 하는지 바로 보이지 않습니다." yes={<span>직전 학기 평점을 입력해 주세요</span>} no={<span>평점 입력이 필요합니다</span>} />
           <DoDont
-            rule="버튼은 동사로 끝냄"
+            rule="버튼은 동사로 끝냄" noWhy="버튼만 보고는 누르면 무엇이 일어나는지 알 수 없습니다."
             yes={
               <>
                 <Button variant="primary">보완 요청 보내기</Button>
@@ -579,7 +579,7 @@ export function WritingPage() {
               </>
             }
           />
-          <DoDont rule='결과는 "~했어요"' yes={<ToastLook>보완 요청을 보냈어요</ToastLook>} no={<ToastLook>보완 요청이 완료되었습니다</ToastLook>} />
+          <DoDont rule='결과는 "~했어요"' noWhy="딱딱하고 길어집니다." yes={<ToastLook>보완 요청을 보냈어요</ToastLook>} no={<ToastLook>보완 요청이 완료되었습니다</ToastLook>} />
           <DoDont
             rule="나열은 간격, 쉼표, 줄바꿈"
             yes={
@@ -589,10 +589,10 @@ export function WritingPage() {
               </span>
             }
             no={<span className="text-ink-2">2025년 선발 · 한양대학교</span>}
-            note="가운뎃점으로 잇지 않습니다."
+            noWhy="가운뎃점으로 잇지 않습니다."
           />
-          <DoDont rule="방어하는 말을 빼기" yes={<span>마감 뒤에도 낼 수 있어요</span>} no={<span>단, 마감 이후 제출 시 불이익이 있을 수 있음</span>} />
-          <DoDont rule="같은 것은 같은 이름으로" yes={<span>메뉴 "요청 관리" = 화면 제목 "요청 관리"</span>} no={<span>메뉴 "요청 관리", 제목 "제출 요청 목록"</span>} />
+          <DoDont rule="방어하는 말을 빼기" noWhy="할 수 있는 일보다 불이익이 먼저 보입니다." yes={<span>마감 뒤에도 낼 수 있어요</span>} no={<span>단, 마감 이후 제출 시 불이익이 있을 수 있음</span>} />
+          <DoDont rule="같은 것은 같은 이름으로" noWhy="같은 화면인지 헷갈립니다." yes={<span>메뉴 "요청 관리" = 화면 제목 "요청 관리"</span>} no={<span>메뉴 "요청 관리", 제목 "제출 요청 목록"</span>} />
         </div>
       </Section>
       <Section title="자주 쓰는 이름">
@@ -625,7 +625,7 @@ export function ErrorWritingPage() {
       <Section title="규칙">
         <div className="flex flex-col gap-10">
           <DoDont
-            rule="무엇이 안 됐는지와 이유"
+            rule="무엇이 안 됐는지와 이유" noWhy="무엇이 안 됐는지, 왜인지 알 수 없습니다."
             yes={
               <Banner tone="danger" title="메일을 보내지 못했어요">
                 메일 서버가 아직 설정되지 않아 보낼 수 없어요.
@@ -633,11 +633,11 @@ export function ErrorWritingPage() {
             }
             no={<Banner tone="danger" title="오류가 발생했습니다." />}
           />
-          <DoDont rule="다음에 할 일" yes={<span>새로고침해서 지금 상태를 확인해 주세요.</span>} no={<span>잠시 뒤 다시 시도하세요.</span>} />
-          <DoDont rule="서버 메시지를 그대로 보여 주지 않음" yes={<span>형식이 맞지 않는 항목이 있어요. 입력한 내용을 확인해 주세요.</span>} no={<span>요청 값이 올바르지 않습니다.</span>} />
-          <DoDont rule="사용자 탓을 하지 않음" yes={<FormError>이메일이나 비밀번호가 맞지 않아요.</FormError>} no={<FormError>잘못 입력했어요.</FormError>} />
-          <DoDont rule="입력이 남아 있으면 알림" yes={<span>서버에 연결하지 못했어요. 입력한 내용은 그대로 있어요.</span>} no={<span>연결 실패</span>} />
-          <DoDont rule="물어볼 곳" yes={<span>담당자 화면은 개발팀, 장학생 화면은 담당자</span>} no={<span>고객센터에 문의하세요</span>} />
+          <DoDont rule="다음에 할 일" noWhy="언제, 무엇을 다시 해야 하는지 알 수 없습니다." yes={<span>새로고침해서 지금 상태를 확인해 주세요.</span>} no={<span>잠시 뒤 다시 시도하세요.</span>} />
+          <DoDont rule="서버 메시지를 그대로 보여 주지 않음" noWhy="서버가 보낸 개발용 문장이라 사용자가 이해하기 어렵습니다." yes={<span>형식이 맞지 않는 항목이 있어요. 입력한 내용을 확인해 주세요.</span>} no={<span>요청 값이 올바르지 않습니다.</span>} />
+          <DoDont rule="사용자 탓을 하지 않음" noWhy="사용자를 탓하는 말로 들립니다." yes={<FormError>이메일이나 비밀번호가 맞지 않아요.</FormError>} no={<FormError>잘못 입력했어요.</FormError>} />
+          <DoDont rule="입력이 남아 있으면 알림" noWhy="입력한 내용이 사라졌는지 걱정하게 됩니다." yes={<span>서버에 연결하지 못했어요. 입력한 내용은 그대로 있어요.</span>} no={<span>연결 실패</span>} />
+          <DoDont rule="물어볼 곳" noWhy="이 서비스에는 고객센터가 없습니다." yes={<span>담당자 화면은 개발팀, 장학생 화면은 담당자</span>} no={<span>고객센터에 문의하세요</span>} />
         </div>
       </Section>
       <Section title="어디에 두나">
