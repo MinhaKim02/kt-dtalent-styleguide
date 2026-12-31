@@ -81,7 +81,7 @@ export function ButtonPage() {
               </Mark>
               <Mark n={2}>임시 저장</Mark>
             </Button>
-            <Mark n={3} side="right">
+            <Mark n={3}>
               <Button variant="primary">제출하기</Button>
             </Mark>
           </div>
@@ -294,7 +294,7 @@ export function MenuButtonPage() {
                 <ChevronDown size={16} strokeWidth={2} aria-hidden />
               </Button>
             </Mark>
-            <div className="flex w-72 flex-col rounded-lg bg-surface p-1 shadow-2">
+            <div className="flex w-72 max-w-full flex-col rounded-lg bg-surface p-1 shadow-2">
               <div className="flex flex-col gap-0.5 rounded-md px-3 py-2.5">
                 <Mark n={2} side="left">
                   <span className="text-label">한 명 등록</span>

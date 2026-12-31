@@ -266,7 +266,7 @@ export function LayoutPage() {
           head={['관계', '간격', '예']}
           rows={[
             ['한 덩어리 안', '4px', '아이콘과 텍스트, 점과 배지 텍스트'],
-            ['짝을 이루는 요소', '8px', '라벨과 입력 필드, 입력 필드과 도움말, 버튼과 버튼'],
+            ['짝을 이루는 요소', '8px', '라벨과 입력 필드, 입력 필드와 도움말, 버튼과 버튼'],
             ['입력 항목끼리', '24px', '폼 안의 칸 사이'],
             ['카드 제목과 내용', '16px', '카드 제목과 첫 칸'],
             ['카드끼리', '16px', '현황 숫자 카드. 구역이 다른 카드는 24px'],
@@ -452,9 +452,10 @@ export function InteractionPage() {
             <Button variant="primary">제출하기</Button>
             <Button>임시 저장</Button>
             <Button variant="ghost">내보내기</Button>
-            <Button variant="primary" disabled>
+            <Button variant="primary" busy>
               제출하는 중
             </Button>
+            <Button disabled>임시 저장</Button>
           </div>
         </Preview>
       </Section>
